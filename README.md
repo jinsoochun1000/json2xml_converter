@@ -1,5 +1,7 @@
 # JSON2XML Converter — 개발자 가이드
 
+![JSON2XML Converter 스크린샷](v1_opus55/doc/screenshot/스크린샷%202026-12-03%20160002.png)
+
 JSON ↔ XML 양방향 변환 데스크톱 앱입니다. **.NET MAUI Blazor Hybrid**로 만들었고, 변환 작업을 로컬 SQLite에 저장해 다시 열고 편집할 수 있습니다.
 
 - 1차 타깃: **Windows (WinUI)**
