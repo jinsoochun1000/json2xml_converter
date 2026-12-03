@@ -1,0 +1,49 @@
+@implements IDisposable
+@inject DialogService Dialogs
+
+@if (Dialogs.Current is { } req)
+{
+    <div class="dlg-backdrop" @onclick="() => Dialogs.Close(false)">
+        <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title"
+             @onclick:stopPropagation="true" @onkeydown="OnKeyDown">
+            <h3 id="dlg-title">@req.Title</h3>
+            <p>@req.Message</p>
+            <div class="dlg-actions">
+                <button type="button" class="btn btn-outline-secondary btn-sm" title="@req.CancelText"
+                        @onclick="() => Dialogs.Close(false)">@req.CancelText</button>
+                <button type="button" class="btn btn-sm @(req.Danger ? "btn-danger" : "btn-primary")" title="@req.ConfirmText"
+                        @ref="confirmButton" @onclick="() => Dialogs.Close(true)">@req.ConfirmText</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private ElementReference confirmButton;
+    private ConfirmRequest? focused;
+
+    protected override void OnInitialized() => Dialogs.Changed += OnChanged;
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // 다이얼로그가 새로 열리면 확인 버튼에 포커스 (Enter 확인 / Esc 취소)
+        if (Dialogs.Current is { } req && !ReferenceEquals(req, focused))
+        {
+            focused = req;
+            try { await confirmButton.FocusAsync(); } catch { /* 렌더 직후 요소가 없을 수 있음 */ }
+        }
+        else if (Dialogs.Current is null)
+        {
+            focused = null;
+        }
+    }
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") Dialogs.Close(false);
+    }
+
+    public void Dispose() => Dialogs.Changed -= OnChanged;
+}

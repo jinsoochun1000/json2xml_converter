@@ -1,0 +1,105 @@
+@* 변환 화면 툴바: 방향 세그먼트 / 변환 / 방향 바꾸기 / 정렬 / 압축 / 복사 / 지우기 / 옵션 *@
+<div class="toolbar" role="toolbar" aria-label="변환 도구">
+    <div class="seg" role="group" aria-label="변환 방향">
+        <button type="button" class="@(Direction == ConvertDirection.JsonToXml ? "active" : "")" disabled="@Busy"
+                title="JSON 을 XML 로 변환" aria-pressed="@(Direction == ConvertDirection.JsonToXml)"
+                @onclick="() => DirectionChanged.InvokeAsync(ConvertDirection.JsonToXml)">JSON → XML</button>
+        <button type="button" class="@(Direction == ConvertDirection.XmlToJson ? "active" : "")" disabled="@Busy"
+                title="XML 을 JSON 으로 변환" aria-pressed="@(Direction == ConvertDirection.XmlToJson)"
+                @onclick="() => DirectionChanged.InvokeAsync(ConvertDirection.XmlToJson)">XML → JSON</button>
+    </div>
+
+    <button type="button" class="btn btn-sm btn-outline-primary btn-auto @(AutoDetect ? "active" : "")"
+            title="@(AutoDetect ? "자동 감지 켜짐: 원문이 { 또는 [ 로 시작하면 JSON, < 로 시작하면 XML 로 방향을 자동 전환합니다. (클릭하면 끄기)" : "자동 감지 꺼짐: 클릭하면 원문 내용으로 JSON/XML 방향을 자동 전환합니다.")"
+            aria-pressed="@AutoDetect" @onclick="() => AutoDetectChanged.InvokeAsync(!AutoDetect)">
+        <i class="bi @(AutoDetect ? "bi-magic" : "bi-slash-circle") me-1"></i>자동 감지
+    </button>
+
+    <button type="button" class="btn btn-primary btn-sm btn-convert" disabled="@Busy"
+            title="변환 (원문에서 Ctrl+Enter)" @onclick="OnConvert">
+        @if (Converting)
+        {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            <span>변환 중</span>
+        }
+        else
+        {
+            <i class="bi bi-play-fill me-1"></i>
+            <span>변환</span>
+        }
+    </button>
+
+    <span class="divider"></span>
+
+    <button type="button" class="btn btn-outline-secondary btn-sm tb-btn" disabled="@Busy"
+            title="방향 바꾸기 (결과를 원문으로 옮기고 방향 반전)" aria-label="방향 바꾸기" @onclick="OnSwap">
+        <i class="bi bi-arrow-left-right"></i>
+    </button>
+    <button type="button" class="btn btn-outline-secondary btn-sm tb-btn" disabled="@(Busy || !HasSource)"
+            title="원문 정렬 (Pretty)" aria-label="원문 정렬" @onclick="OnPretty">
+        <i class="bi bi-text-indent-left"></i>
+    </button>
+    <button type="button" class="btn btn-outline-secondary btn-sm tb-btn" disabled="@(Busy || !HasSource)"
+            title="원문 압축 (Minify)" aria-label="원문 압축" @onclick="OnMinify">
+        <i class="bi bi-arrows-collapse"></i>
+    </button>
+    <button type="button" class="btn btn-outline-secondary btn-sm tb-btn" disabled="@(!HasResult)"
+            title="결과 복사" aria-label="결과 복사" @onclick="OnCopy">
+        <i class="bi bi-clipboard"></i>
+    </button>
+    <button type="button" class="btn btn-outline-secondary btn-sm tb-btn" disabled="@(Busy || !(HasSource || HasResult))"
+            title="전체 지우기 (원문과 결과)" aria-label="전체 지우기" @onclick="OnClear">
+        <i class="bi bi-eraser"></i>
+    </button>
+
+    <span class="divider"></span>
+
+    <div class="position-relative">
+        <button type="button" class="btn btn-outline-secondary btn-sm" title="변환 옵션. @OptionsEditor.ArrayHint"
+                aria-expanded="@optionsOpen" @onclick="() => optionsOpen = !optionsOpen">
+            <i class="bi bi-sliders me-1"></i>옵션 <i class="bi bi-caret-down-fill small"></i>
+        </button>
+        @if (optionsOpen)
+        {
+            <div class="dd-backdrop" @onclick="() => optionsOpen = false"></div>
+            <div class="dd-menu options-menu">
+                <OptionsEditor Options="Options" OptionsChanged="OptionsChanged" Direction="Direction" IdPrefix="tb-opt" />
+            </div>
+        }
+    </div>
+
+    @if (EndContent is not null)
+    {
+        <span class="divider"></span>
+        <div class="toolbar-end">
+            @EndContent
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public ConvertDirection Direction { get; set; }
+    [Parameter] public EventCallback<ConvertDirection> DirectionChanged { get; set; }
+    [Parameter] public ConvertOptions Options { get; set; } = new();
+    [Parameter] public EventCallback<ConvertOptions> OptionsChanged { get; set; }
+
+    [Parameter] public bool AutoDetect { get; set; }
+    [Parameter] public EventCallback<bool> AutoDetectChanged { get; set; }
+
+    [Parameter] public bool Converting { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public bool HasSource { get; set; }
+    [Parameter] public bool HasResult { get; set; }
+
+    [Parameter] public EventCallback OnConvert { get; set; }
+    [Parameter] public EventCallback OnSwap { get; set; }
+    [Parameter] public EventCallback OnPretty { get; set; }
+    [Parameter] public EventCallback OnMinify { get; set; }
+    [Parameter] public EventCallback OnCopy { get; set; }
+    [Parameter] public EventCallback OnClear { get; set; }
+
+    /// <summary>옵션 오른쪽에 붙는 버튼들 (파일 불러오기·내보내기·저장·목록).</summary>
+    [Parameter] public RenderFragment? EndContent { get; set; }
+
+    private bool optionsOpen;
+}

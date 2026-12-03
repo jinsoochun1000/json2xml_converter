@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Json2XmlConverter.Tests/Json2XmlConverter.Tests.csproj" />
+  <Project Path="Json2XmlConverter/Json2XmlConverter.csproj" />
+</Solution>

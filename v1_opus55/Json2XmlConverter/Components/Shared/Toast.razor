@@ -1,0 +1,40 @@
+@implements IDisposable
+@inject ToastService Toasts
+
+<div class="toast-stack" aria-live="polite">
+    @foreach (var t in Toasts.Items)
+    {
+        <div class="app-toast @CssClass(t.Kind)" role="@(t.Kind == ToastKind.Error ? "alert" : "status")" @key="t.Id">
+            <i class="bi @Icon(t.Kind)"></i>
+            <div class="text">@t.Text</div>
+            @if (t.Kind == ToastKind.Error)
+            {
+                <button type="button" class="btn-close btn-sm" title="닫기" aria-label="닫기" @onclick="() => Toasts.Dismiss(t.Id)"></button>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    protected override void OnInitialized() => Toasts.Changed += OnChanged;
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    private static string CssClass(ToastKind k) => k switch
+    {
+        ToastKind.Success => "success",
+        ToastKind.Warning => "warning",
+        ToastKind.Error => "error",
+        _ => "info",
+    };
+
+    private static string Icon(ToastKind k) => k switch
+    {
+        ToastKind.Success => "bi-check-circle-fill",
+        ToastKind.Warning => "bi-exclamation-triangle-fill",
+        ToastKind.Error => "bi-x-octagon-fill",
+        _ => "bi-info-circle-fill",
+    };
+
+    public void Dispose() => Toasts.Changed -= OnChanged;
+}

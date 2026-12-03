@@ -1,0 +1,79 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject ISettingsService Settings
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<div class="app-shell">
+    <header class="app-header">
+        <div class="d-flex align-items-center gap-1">
+            <button type="button" class="icon-btn" title="메뉴" aria-label="메뉴" aria-expanded="@menuOpen" @onclick="ToggleMenu">
+                <i class="bi bi-list"></i>
+            </button>
+            <a class="brand" href="/" title="변환 목록으로">
+                <span class="app-logo"><i class="bi bi-arrow-left-right"></i></span>
+                <span>JSON2XML Converter</span>
+            </a>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+            <button type="button" class="icon-btn" title="@(isDark ? "라이트 모드로 전환" : "다크 모드로 전환")"
+                    aria-label="다크 모드 전환" aria-pressed="@isDark" @onclick="ToggleTheme">
+                <i class="bi @(isDark ? "bi-moon-fill" : "bi-moon")"></i>
+            </button>
+            <button type="button" class="icon-btn" title="홈 (변환 목록)" aria-label="홈" @onclick='() => Nav.NavigateTo("/")'>
+                <i class="bi bi-house"></i>
+            </button>
+        </div>
+    </header>
+
+    <NavMenu IsOpen="menuOpen" OnClose="CloseMenu" IsDark="isDark" OnToggleTheme="ToggleTheme" />
+
+    <main class="app-main @(IsEditRoute ? "fill" : "")">
+        @Body
+    </main>
+
+    <StatusBar />
+</div>
+
+<Toast />
+<ConfirmDialog />
+
+@code {
+    private bool menuOpen;
+    private bool isDark;
+
+    private bool IsEditRoute =>
+        Nav.ToBaseRelativePath(Nav.Uri).StartsWith("convert", StringComparison.OrdinalIgnoreCase);
+
+    protected override void OnInitialized()
+    {
+        isDark = Settings.Theme == "dark";
+        Nav.LocationChanged += OnLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await ApplyThemeAsync();
+    }
+
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        menuOpen = false;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void ToggleMenu() => menuOpen = !menuOpen;
+    private void CloseMenu() => menuOpen = false;
+
+    private async Task ToggleTheme()
+    {
+        isDark = !isDark;
+        Settings.Theme = isDark ? "dark" : "light";
+        await ApplyThemeAsync();
+    }
+
+    private ValueTask ApplyThemeAsync() => JS.InvokeVoidAsync("j2x.setTheme", isDark ? "dark" : "light");
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

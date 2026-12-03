@@ -1,0 +1,47 @@
+@* 원문/결과 편집 영역. 섹션 제목(왼쪽 파란 세로 바) + 고정폭 textarea *@
+<section class="pane">
+    <div class="pane-title">
+        <h2>@Title</h2>
+        <div class="pane-actions">
+            @if (!string.IsNullOrEmpty(Meta))
+            {
+                <span class="meta">@Meta</span>
+            }
+            @TitleActions
+        </div>
+    </div>
+    <div class="pane-body">
+        @ChildContent
+        <textarea @ref="Element"
+                  class="code-area"
+                  id="@Id"
+                  spellcheck="false"
+                  autocomplete="off"
+                  wrap="off"
+                  readonly="@ReadOnly"
+                  placeholder="@Placeholder"
+                  aria-label="@Title"
+                  value="@Value"
+                  @oninput="HandleInput"></textarea>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Meta { get; set; }
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>섹션 제목 오른쪽에 표시할 버튼 등.</summary>
+    [Parameter] public RenderFragment? TitleActions { get; set; }
+
+    /// <summary>textarea 요소 (JS 키 처리 등록, 포커스용).</summary>
+    public ElementReference Element { get; private set; }
+
+    private Task HandleInput(ChangeEventArgs e) =>
+        ReadOnly ? Task.CompletedTask : ValueChanged.InvokeAsync(e.Value?.ToString() ?? "");
+}

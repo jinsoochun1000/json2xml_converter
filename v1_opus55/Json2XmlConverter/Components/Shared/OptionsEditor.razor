@@ -1,0 +1,71 @@
+@* 변환 옵션 편집 (툴바 드롭다운, 햄버거 메뉴 설정에서 공용) *@
+<div class="opt-group">
+    <h6 class="@(Direction == ConvertDirection.JsonToXml ? "text-primary" : "")">JSON → XML</h6>
+    <div class="mb-2">
+        <label class="form-label" for="@($"{IdPrefix}-root")">루트 요소명</label>
+        <input id="@($"{IdPrefix}-root")" class="form-control form-control-sm" maxlength="100"
+               title="최상위가 속성 1개짜리 객체가 아니면 이 이름의 요소로 감쌉니다."
+               value="@Options.RootElementName" @onchange="SetRootName" />
+    </div>
+    <div class="form-check form-switch mb-1" title="결과 맨 위에 &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt; 를 넣습니다.">
+        <input class="form-check-input" type="checkbox" role="switch" id="@($"{IdPrefix}-decl")"
+               checked="@Options.IncludeXmlDeclaration" @onchange="e => Update(o => o.IncludeXmlDeclaration = IsChecked(e))" />
+        <label class="form-check-label" for="@($"{IdPrefix}-decl")">XML 선언 포함</label>
+    </div>
+    <div class="form-check form-switch mb-2" title="배열 요소에 json:Array=&quot;true&quot; 속성을 붙여, 다시 JSON 으로 바꿀 때 배열이 유지되게 합니다.">
+        <input class="form-check-input" type="checkbox" role="switch" id="@($"{IdPrefix}-arr")"
+               checked="@Options.WriteArrayAttribute" @onchange="e => Update(o => o.WriteArrayAttribute = IsChecked(e))" />
+        <label class="form-check-label" for="@($"{IdPrefix}-arr")">배열 속성 표기 (json:Array)</label>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <label class="form-label mb-0" for="@($"{IdPrefix}-indent")">들여쓰기</label>
+        <select id="@($"{IdPrefix}-indent")" class="form-select form-select-sm w-auto" title="XML 들여쓰기 공백 수"
+                value="@Options.XmlIndentSize" @onchange="e => Update(o => o.XmlIndentSize = int.TryParse(e.Value?.ToString(), out var n) ? n : 2)">
+            <option value="0">없음</option>
+            <option value="2">2칸</option>
+            <option value="4">4칸</option>
+        </select>
+    </div>
+</div>
+
+<div class="opt-group">
+    <h6 class="@(Direction == ConvertDirection.XmlToJson ? "text-primary" : "")" title="@ArrayHint">XML → JSON</h6>
+    <div class="form-check form-switch mb-1" title="최상위 루트 요소 객체를 생략하고 그 내용만 출력합니다.">
+        <input class="form-check-input" type="checkbox" role="switch" id="@($"{IdPrefix}-omit")"
+               checked="@Options.OmitRootObject" @onchange="e => Update(o => o.OmitRootObject = IsChecked(e))" />
+        <label class="form-check-label" for="@($"{IdPrefix}-omit")">루트 객체 생략</label>
+    </div>
+    <div class="form-check form-switch mb-1" title="JSON 을 2칸 들여쓰기로 출력합니다.">
+        <input class="form-check-input" type="checkbox" role="switch" id="@($"{IdPrefix}-jindent")"
+               checked="@Options.JsonIndent" @onchange="e => Update(o => o.JsonIndent = IsChecked(e))" />
+        <label class="form-check-label" for="@($"{IdPrefix}-jindent")">들여쓰기</label>
+    </div>
+    <div class="form-check form-switch" title="&quot;true&quot;/&quot;false&quot; → bool, 숫자 문자열 → number. 앞자리 0(예: 007)이나 15자리를 넘는 숫자는 문자열로 둡니다.">
+        <input class="form-check-input" type="checkbox" role="switch" id="@($"{IdPrefix}-infer")"
+               checked="@Options.InferValueTypes" @onchange="e => Update(o => o.InferValueTypes = IsChecked(e))" />
+        <label class="form-check-label" for="@($"{IdPrefix}-infer")">값 타입 추론</label>
+    </div>
+    <div class="hint"><i class="bi bi-info-circle me-1"></i>@ArrayHint</div>
+</div>
+
+@code {
+    public const string ArrayHint =
+        "같은 이름의 요소가 1개면 객체, 2개 이상이면 배열로 변환됩니다. 항상 배열이 필요하면 XML 에 json:Array=\"true\" 속성을 넣으세요.";
+
+    [Parameter, EditorRequired] public ConvertOptions Options { get; set; } = new();
+    [Parameter] public EventCallback<ConvertOptions> OptionsChanged { get; set; }
+    [Parameter] public ConvertDirection? Direction { get; set; }
+    [Parameter] public string IdPrefix { get; set; } = "opt";
+
+    private Task SetRootName(ChangeEventArgs e) => Update(o => o.RootElementName = e.Value?.ToString() ?? "");
+
+    private static bool IsChecked(ChangeEventArgs e) => e.Value is true || e.Value?.ToString() == "true";
+
+    private Task Update(Action<ConvertOptions> change)
+    {
+        var copy = Options.Clone();
+        change(copy);
+        copy.Normalize();
+        return OptionsChanged.InvokeAsync(copy);
+    }
+}
