@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="tiki_json2xml_converter.Tests/tiki_json2xml_converter.Tests.csproj" />
+  <Project Path="tiki_json2xml_converter/tiki_json2xml_converter.csproj" />
+</Solution>
