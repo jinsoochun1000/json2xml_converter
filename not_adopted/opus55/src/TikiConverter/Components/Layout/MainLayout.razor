@@ -1,0 +1,88 @@
+﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject AppState State
+
+<div class="app-shell @(State.IsDarkMode ? "theme-dark" : "theme-light")">
+
+    @* ① 상단 네비게이션 바 *@
+    <header class="app-header">
+        <div class="header-left">
+            <button class="icon-btn header-btn" title="메뉴" aria-label="메뉴 열기" @onclick="() => _drawerOpen = true">
+                <Icon Name="menu" Size="22" />
+            </button>
+            <span class="app-logo" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28">
+                    <rect width="32" height="32" rx="8" fill="#1976D2" />
+                    <path d="M9.5 11.5 6 16l3.5 4.5M22.5 11.5 26 16l-3.5 4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M13 13.5h6m-2-2 2 2-2 2M19 18.5h-6m2-2-2 2 2 2" stroke="#BBDEFB" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </span>
+            <h1 class="app-title">JSON2XML &amp; XML2JSON Converter</h1>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn header-btn" title="@(State.IsDarkMode ? "라이트 모드" : "다크 모드")"
+                    aria-label="테마 전환" @onclick="State.ToggleTheme">
+                <Icon Name="@(State.IsDarkMode ? "light" : "dark")" Size="22" />
+            </button>
+            <button class="icon-btn header-btn" title="홈 (새 변환 작업으로 초기화)" aria-label="홈" @onclick="State.RequestReset">
+                <Icon Name="home" Size="22" />
+            </button>
+        </div>
+    </header>
+
+    @* 햄버거 메뉴 드로어 *@
+    @if (_drawerOpen)
+    {
+        <div class="drawer-backdrop" @onclick="() => _drawerOpen = false"></div>
+    }
+    <nav class="drawer @(_drawerOpen ? "open" : "")" aria-hidden="@(!_drawerOpen)">
+        <div class="drawer-head">
+            <strong>tiki converter</strong>
+            <button class="icon-btn" title="닫기" @onclick="() => _drawerOpen = false"><Icon Name="close" /></button>
+        </div>
+        <div class="drawer-section">데이터 변환</div>
+        <button class="drawer-item" @onclick="NewWork"><Icon Name="add" /> 새 변환 작업</button>
+        <button class="drawer-item" @onclick="OpenHistory"><Icon Name="history" /> 변환 내역</button>
+        <div class="drawer-section">설정</div>
+        <button class="drawer-item" @onclick="State.ToggleTheme">
+            <Icon Name="@(State.IsDarkMode ? "light" : "dark")" /> @(State.IsDarkMode ? "라이트 모드" : "다크 모드")
+        </button>
+        <div class="drawer-foot muted">
+            단축키 · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 변환 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 저장
+        </div>
+    </nav>
+
+    <main class="app-main">
+        @Body
+    </main>
+
+    @* ⑦ 하단 상태 표시줄 *@
+    <footer class="status-bar">
+        <span class="status-left">Storage: SQLite Local DB · Format: UTF-8</span>
+        <span class="status-badge status-@State.Status.ToString().ToLowerInvariant()" role="status" aria-live="polite">
+            <span class="dot">●</span> @State.StatusText
+        </span>
+    </footer>
+</div>
+
+@code {
+    private bool _drawerOpen;
+
+    protected override void OnInitialized() => State.Changed += OnStateChanged;
+
+    private void OnStateChanged() => InvokeAsync(StateHasChanged);
+
+    private void NewWork()
+    {
+        _drawerOpen = false;
+        State.RequestReset();
+    }
+
+    private void OpenHistory()
+    {
+        _drawerOpen = false;
+        State.RequestHistory();
+    }
+
+    public void Dispose() => State.Changed -= OnStateChanged;
+}

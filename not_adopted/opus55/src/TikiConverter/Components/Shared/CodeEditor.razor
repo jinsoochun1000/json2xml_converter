@@ -1,0 +1,98 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@* 줄번호 거터가 있는 textarea 기반 코드 에디터 *@
+<div class="code-editor @(ReadOnly ? "is-readonly" : "") @(HasError ? "has-error" : "")">
+    <div class="code-gutter" @ref="_gutter" aria-hidden="true"><pre>@_lineNumbers</pre></div>
+    <textarea @ref="_textarea"
+              id="@Id"
+              class="code-area"
+              value="@Value"
+              @oninput="OnInputAsync"
+              readonly="@ReadOnly"
+              placeholder="@Placeholder"
+              aria-label="@AriaLabel"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              wrap="off"></textarea>
+</div>
+
+@code {
+    private ElementReference _textarea;
+    private ElementReference _gutter;
+    private IJSObjectReference? _module;
+    private string _lineNumbers = "1";
+    private int _lineCount = 1;
+
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter] public bool HasError { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public string? Id { get; set; }
+
+    protected override void OnParametersSet() => UpdateLineNumbers(Value);
+
+    private async Task OnInputAsync(ChangeEventArgs e)
+    {
+        Value = e.Value?.ToString() ?? string.Empty;
+        UpdateLineNumbers(Value);
+        await ValueChanged.InvokeAsync(Value);
+    }
+
+    private void UpdateLineNumbers(string? text)
+    {
+        var count = CountLines(text);
+        if (count == _lineCount && _lineNumbers.Length > 0) return;
+        _lineCount = count;
+        _lineNumbers = string.Join('\n', Enumerable.Range(1, count));
+    }
+
+    public static int CountLines(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return 1;
+        var n = 1;
+        foreach (var ch in text.AsSpan()) if (ch == '\n') n++;
+        return n;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/editor.js");
+            await _module.InvokeVoidAsync("attach", _textarea, _gutter);
+        }
+        catch (JSException) { /* 보조 기능(줄번호 동기화/Tab)만 비활성화 */ }
+    }
+
+    /// <summary>지정한 줄/열로 커서를 이동하고 스크롤한다.</summary>
+    public async Task GoToAsync(int line, int column)
+    {
+        await InvokeSafeAsync("goTo", _textarea, line, column);
+    }
+
+    public async Task ScrollToTopAsync()
+    {
+        await InvokeSafeAsync("scrollTop", _textarea);
+    }
+
+    private async Task InvokeSafeAsync(string identifier, params object?[] args)
+    {
+        if (_module is null) return;
+        try { await _module.InvokeVoidAsync(identifier, args); }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException) { }
+    }
+
+    public ValueTask FocusAsync() => _textarea.FocusAsync();
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is null) return;
+        try { await _module.DisposeAsync(); }
+        catch (JSDisconnectedException) { }
+    }
+}

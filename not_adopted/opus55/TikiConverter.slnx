@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TikiConverter.Core/TikiConverter.Core.csproj" />
+    <Project Path="src/TikiConverter/TikiConverter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TikiConverter.Core.Tests/TikiConverter.Core.Tests.csproj" />
+  </Folder>
+</Solution>

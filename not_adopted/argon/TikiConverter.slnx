@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TikiConverter.Core/TikiConverter.Core.csproj" />
+  <Project Path="TikiConverter.Tests/TikiConverter.Tests.csproj" />
+  <Project Path="TikiConverter/TikiConverter.csproj" />
+</Solution>

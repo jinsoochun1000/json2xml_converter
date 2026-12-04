@@ -1,0 +1,674 @@
+@page "/"
+@implements IAsyncDisposable
+@inject IConverterService ConverterService
+@inject IHistoryRepository Repository
+@inject IFileService FileService
+@inject IClipboardService ClipboardService
+@inject AppState State
+@inject IJSRuntime JS
+
+<PageTitle>JSON ↔ XML 변환기</PageTitle>
+
+<div class="page-container">
+
+    @* ② 서브 헤더 / 브레드크럼 *@
+    <section class="sub-header">
+        <div>
+            <nav class="breadcrumb" aria-label="breadcrumb">
+                <span>Converter</span><Icon Name="chevron" Size="16" />
+                <span>데이터 변환</span><Icon Name="chevron" Size="16" />
+                <span class="current">@(_currentHistoryId is null ? "새 변환 작업" : "저장된 작업 편집")</span>
+            </nav>
+            <h2 class="page-title">JSON ↔ XML 변환기</h2>
+            <p class="page-subtitle">JSON과 XML 데이터를 상호 변환하고 파일로 관리합니다.</p>
+        </div>
+        <button class="btn btn-outline" @onclick="() => _historyOpen = true">
+            <Icon Name="back" Size="18" /> 목록(히스토리)
+        </button>
+    </section>
+
+    @* ③ 메인 액션 툴바 *@
+    <section class="action-bar">
+        <button class="btn btn-xl btn-outline-primary" @onclick="OpenFileAsync" disabled="@_busy" title="Ctrl+O">
+            <Icon Name="folder" Size="22" /> 파일 불러오기
+        </button>
+        <button class="btn btn-xl btn-outline-dark" @onclick="ExportFileAsync" disabled="@(_busy || string.IsNullOrEmpty(_result))">
+            <Icon Name="download" Size="22" /> 파일 내보내기
+        </button>
+        <button class="btn btn-xl btn-primary" @onclick="ConvertAsync" disabled="@_busy" title="Ctrl+Enter">
+            <Icon Name="sync" Size="22" Class="@(_busy ? "spin" : null)" /> 변환 실행
+        </button>
+    </section>
+
+    @* ④ 메타데이터 및 변환 옵션 바 *@
+    <section class="meta-grid">
+        <div class="card meta-card">
+            <label for="work-title" class="field-label">작업 제목 <span class="required">*</span>
+                <span class="counter">@_title.Length / @ConvertHistory.TitleMaxLength</span>
+            </label>
+            <div class="title-row">
+                <input id="work-title" class="input @(_titleInvalid ? "is-invalid" : "")" type="text"
+                       maxlength="@ConvertHistory.TitleMaxLength" placeholder="예: 주문 API 응답 데이터 변환"
+                       @bind="_title" @bind:event="oninput" @bind:after="() => _titleInvalid = false" />
+                <button class="btn btn-primary btn-save" @onclick="SaveAsync" disabled="@_busy" title="Ctrl+S">
+                    <Icon Name="save" Size="18" /> 저장
+                </button>
+            </div>
+            @if (_titleInvalid)
+            {
+                <span class="field-error">저장하려면 작업 제목을 입력하세요.</span>
+            }
+        </div>
+
+        <div class="card meta-card">
+            <span class="field-label">변환 방향</span>
+            <div class="segmented" role="radiogroup" aria-label="변환 방향">
+                @foreach (var d in Directions)
+                {
+                    <button role="radio" aria-checked="@(_direction == d)"
+                            class="segment @(_direction == d ? "active" : "")"
+                            @onclick="() => _direction = d">@d.ToDisplay()</button>
+                }
+            </div>
+            <span class="field-hint">
+                @if (_direction == ConvertDirection.Auto)
+                {
+                    <text>감지된 입력: <strong>@_sourceFormat.ToDisplay()</strong>@(EffectiveDirectionHint)</text>
+                }
+                else
+                {
+                    <text>입력을 @(_direction == ConvertDirection.JsonToXml ? "JSON" : "XML")으로 해석합니다.</text>
+                }
+            </span>
+        </div>
+
+        <div class="card meta-card">
+            <label for="root-name" class="field-label">포맷 옵션 / 루트 노드명</label>
+            <input id="root-name" class="input mono @(_rootNameInvalid ? "is-invalid" : "")" type="text" maxlength="100"
+                   placeholder="Root" @bind="_rootName" @bind:event="oninput" @bind:after="ValidateRootName" />
+            <div class="checks">
+                <label class="check"><input type="checkbox" @bind="_indent" /> 들여쓰기(Pretty Print)</label>
+                <label class="check" title="JSON → XML: 루트 키가 하나뿐이어도 루트 노드명으로 감쌉니다.">
+                    <input type="checkbox" @bind="_alwaysWrap" /> 항상 루트로 감싸기
+                </label>
+                <label class="check" title="XML → JSON: 최상위 루트 엘리먼트를 결과에서 생략합니다.">
+                    <input type="checkbox" @bind="_omitRoot" /> 루트 생략(XML→JSON)
+                </label>
+            </div>
+        </div>
+    </section>
+
+    @* ⑤ 에디터 툴바 *@
+    <section class="editor-toolbar card">
+        <div class="tool-group">
+            <button class="tool-btn" @onclick="BeautifySource" title="들여쓰기 정렬"><Icon Name="pretty" Size="18" /><span>포맷팅</span></button>
+            <button class="tool-btn" @onclick="MinifySource" title="공백 제거"><Icon Name="minify" Size="18" /><span>압축</span></button>
+            <span class="tool-sep"></span>
+            <button class="tool-btn" @onclick="() => InsertSample(DataFormat.Json)" title="JSON 샘플 삽입"><Icon Name="json" Size="18" /><span>JSON 샘플</span></button>
+            <button class="tool-btn" @onclick="() => InsertSample(DataFormat.Xml)" title="XML 샘플 삽입"><Icon Name="code" Size="18" /><span>XML 샘플</span></button>
+            <span class="tool-sep"></span>
+            <button class="tool-btn danger" @onclick="ClearSource" disabled="@(_source.Length == 0)" title="원본 지우기"><Icon Name="delete" Size="18" /><span>지우기</span></button>
+        </div>
+        <div class="tool-group">
+            <button class="tool-btn" @onclick="SwapAsync" disabled="@(string.IsNullOrEmpty(_result))" title="결과를 원본으로 옮기고 방향 반전">
+                <Icon Name="swap" Size="18" /><span>좌우 스왑</span>
+            </button>
+            <button class="tool-btn" @onclick="CopyResultAsync" disabled="@(string.IsNullOrEmpty(_result))" title="결과 클립보드 복사">
+                <Icon Name="copy" Size="18" /><span>결과 복사</span>
+            </button>
+        </div>
+    </section>
+
+    @* ⑥ 2단 분할 에디터 *@
+    <section class="editor-grid">
+        <div class="card editor-card">
+            <div class="panel-head">
+                <h3 class="panel-title"><span class="bar bar-blue"></span>원본 데이터 (JSON / XML)</h3>
+                <span class="chip @FormatChipClass(_sourceFormat)">@_sourceFormat.ToDisplay()</span>
+            </div>
+            <CodeEditor @ref="_sourceEditor" Id="source-editor" Value="@_source" ValueChanged="OnSourceChanged"
+                        HasError="@(_error is not null && _errorInSource)"
+                        AriaLabel="원본 데이터 입력"
+                        Placeholder="JSON 또는 XML 데이터를 붙여넣거나 [파일 불러오기]를 사용하세요." />
+            <div class="panel-foot">
+                <span>글자 수 <strong>@_source.Length.ToString("N0")</strong></span>
+                <span>줄 수 <strong>@CodeEditor.CountLines(_source).ToString("N0")</strong></span>
+                <span>감지된 포맷 <strong>@_sourceFormat.ToDisplay()</strong></span>
+                @if (_loadedFileName is not null)
+                {
+                    <span class="file-name" title="@_loadedFileName"><Icon Name="folder" Size="14" /> @_loadedFileName</span>
+                }
+            </div>
+        </div>
+
+        <div class="card editor-card">
+            <div class="panel-head">
+                <h3 class="panel-title"><span class="bar bar-sky"></span>변환 결과 (XML / JSON)</h3>
+                @if (!string.IsNullOrEmpty(_result))
+                {
+                    <span class="chip @FormatChipClass(_resultFormat)">@_resultFormat.ToDisplay()</span>
+                }
+            </div>
+
+            @if (_error is not null)
+            {
+                <div class="alert alert-error" role="alert">
+                    <Icon Name="error" />
+                    <div class="alert-body">
+                        <strong>@(_error.Line is null ? "오류" : $"오류 위치: {_error.Location}")</strong>
+                        <span>@_error.Message</span>
+                    </div>
+                    @if (_error.Line is not null && _errorInSource)
+                    {
+                        <button class="btn btn-sm btn-ghost" @onclick="GoToErrorAsync">위치로 이동 <Icon Name="forward" Size="16" /></button>
+                    }
+                    <button class="icon-btn" title="닫기" @onclick="() => _error = null"><Icon Name="close" Size="18" /></button>
+                </div>
+            }
+            else if (IsResultStale)
+            {
+                <div class="alert alert-info">
+                    <Icon Name="info" />
+                    <div class="alert-body"><span>원본이 변경되었습니다. [변환 실행]으로 결과를 갱신하세요.</span></div>
+                </div>
+            }
+
+            <CodeEditor @ref="_resultEditor" Id="result-editor" Value="@_result" ReadOnly="true"
+                        AriaLabel="변환 결과" Placeholder="변환 결과가 여기에 표시됩니다." />
+            <div class="panel-foot">
+                <span>글자 수 <strong>@_result.Length.ToString("N0")</strong></span>
+                <span>줄 수 <strong>@CodeEditor.CountLines(_result).ToString("N0")</strong></span>
+                @if (_lastConvertMs is not null)
+                {
+                    <span>변환 시간 <strong>@_lastConvertMs ms</strong></span>
+                }
+            </div>
+        </div>
+    </section>
+</div>
+
+<HistoryModal @bind-Visible="_historyOpen" CurrentId="_currentHistoryId" OnSelect="LoadHistory" OnDeleted="OnHistoryDeleted" />
+
+@if (_toast is not null)
+{
+    <div class="toast toast-@_toast.Kind" role="status" @key="_toast.Id">
+        <Icon Name="@(_toast.Kind == "error" ? "error" : _toast.Kind == "info" ? "info" : "check")" Size="18" />
+        <span>@_toast.Message</span>
+    </div>
+}
+
+@code {
+    private static readonly ConvertDirection[] Directions =
+        [ConvertDirection.JsonToXml, ConvertDirection.XmlToJson, ConvertDirection.Auto];
+
+    private CodeEditor? _sourceEditor;
+    private CodeEditor? _resultEditor;
+    private IJSObjectReference? _module;
+    private DotNetObjectReference<Converter>? _selfRef;
+
+    // 작업 메타데이터 / 옵션
+    private string _title = string.Empty;
+    private ConvertDirection _direction = ConvertDirection.Auto;
+    private string _rootName = ConvertOptions.DefaultRootName;
+    private bool _indent = true;
+    private bool _alwaysWrap;
+    private bool _omitRoot;
+
+    // 에디터 상태
+    private string _source = string.Empty;
+    private string _result = string.Empty;
+    private string? _resultSourceSnapshot;
+    private DataFormat _sourceFormat = DataFormat.Unknown;
+    private DataFormat _resultFormat = DataFormat.Unknown;
+    private ConvertDirection _resultDirection = ConvertDirection.Auto;
+    private ConvertError? _error;
+    private bool _errorInSource;
+    private long? _lastConvertMs;
+    private string? _loadedFileName;
+
+    // 화면 상태
+    private int? _currentHistoryId;
+    private bool _historyOpen;
+    private bool _busy;
+    private bool _titleInvalid;
+    private bool _rootNameInvalid;
+    private ToastMessage? _toast;
+
+    private sealed record ToastMessage(int Id, string Kind, string Message);
+
+    private bool IsResultStale => _resultSourceSnapshot is not null && !string.IsNullOrEmpty(_result) && _resultSourceSnapshot != _source;
+
+    private string EffectiveDirectionHint => _sourceFormat switch
+    {
+        DataFormat.Json => " → XML 로 변환",
+        DataFormat.Xml => " → JSON 으로 변환",
+        _ => string.Empty,
+    };
+
+    private static string FormatChipClass(DataFormat f) => f switch
+    {
+        DataFormat.Json => "chip-blue",
+        DataFormat.Xml => "chip-sky",
+        _ => "chip-gray",
+    };
+
+    // ───────────────────────── 수명 주기 ─────────────────────────
+
+    protected override void OnInitialized()
+    {
+        State.ResetRequested += OnResetRequested;
+        State.HistoryRequested += OnHistoryRequested;
+        State.SetStatus(AppStatus.Ready);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _selfRef = DotNetObjectReference.Create(this);
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/editor.js");
+            await _module.InvokeVoidAsync("registerShortcuts", _selfRef);
+        }
+        catch (JSException) { /* 단축키만 비활성화 */ }
+    }
+
+    [JSInvokable]
+    public Task OnShortcut(string action) => InvokeAsync(async () =>
+    {
+        if (_busy || _historyOpen) return;
+        switch (action)
+        {
+            case "convert": await ConvertAsync(); break;
+            case "save": await SaveAsync(); break;
+            case "open": await OpenFileAsync(); break;
+        }
+        StateHasChanged();
+    });
+
+    private void OnResetRequested() => InvokeAsync(() =>
+    {
+        ResetWork();
+        ShowToast("info", "새 변환 작업을 시작합니다.");
+        StateHasChanged();
+    });
+
+    private void OnHistoryRequested() => InvokeAsync(() =>
+    {
+        _historyOpen = true;
+        StateHasChanged();
+    });
+
+    // ───────────────────────── 입력 ─────────────────────────
+
+    private void OnSourceChanged(string value)
+    {
+        _source = value;
+        _sourceFormat = ConverterService.DetectFormat(value);
+        if (_errorInSource) _error = null;
+    }
+
+    private void SetSource(string value)
+    {
+        _source = value;
+        _sourceFormat = ConverterService.DetectFormat(value);
+    }
+
+    private void ValidateRootName()
+    {
+        var name = _rootName.Trim();
+        _rootNameInvalid = name.Length > 0 && !IsValidXmlName(name);
+    }
+
+    private static bool IsValidXmlName(string name)
+    {
+        try { System.Xml.XmlConvert.VerifyName(name); return true; }
+        catch (System.Xml.XmlException) { return false; }
+    }
+
+    private ConvertOptions BuildOptions() => new()
+    {
+        RootName = string.IsNullOrWhiteSpace(_rootName) ? ConvertOptions.DefaultRootName : _rootName.Trim(),
+        Indent = _indent,
+        AlwaysWrapRoot = _alwaysWrap,
+        OmitRootOnXmlToJson = _omitRoot,
+    };
+
+    // ───────────────────────── 변환 ─────────────────────────
+
+    private async Task ConvertAsync()
+    {
+        _busy = true;
+        try
+        {
+            var input = _source;
+            var direction = _direction;
+            var options = BuildOptions();
+
+            // 큰 입력도 UI 가 멈추지 않도록 백그라운드에서 변환
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var r = await Task.Run(() => ConverterService.Convert(input, direction, options));
+            sw.Stop();
+
+            ApplyResult(r, input, sw.ElapsedMilliseconds);
+            if (r.Success && _resultEditor is not null) await _resultEditor.ScrollToTopAsync();
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private void ApplyResult(ConvertResult r, string input, long? elapsedMs)
+    {
+        if (r.Success)
+        {
+            _result = r.Output;
+            _resultFormat = r.TargetFormat;
+            _resultDirection = r.Direction;
+            _resultSourceSnapshot = input;
+            _error = null;
+            _lastConvertMs = elapsedMs;
+            State.SetStatus(AppStatus.Converted, $"변환 완료 · {r.Direction.ToDisplay()}");
+        }
+        else
+        {
+            _error = r.Error;
+            _errorInSource = true;
+            State.SetStatus(AppStatus.Error, "변환 오류");
+        }
+    }
+
+    private async Task GoToErrorAsync()
+    {
+        if (_error?.Line is int line && _sourceEditor is not null)
+            await _sourceEditor.GoToAsync(line, _error.Column ?? 1);
+    }
+
+    // ───────────────────────── 툴바 ─────────────────────────
+
+    private void BeautifySource() => Reformat(ConverterService.Beautify(_source), "들여쓰기 정렬했습니다.");
+
+    private void MinifySource() => Reformat(ConverterService.Minify(_source), "공백을 제거했습니다.");
+
+    private void Reformat(FormatResult r, string successMessage)
+    {
+        if (r.Success)
+        {
+            SetSource(r.Output);
+            _error = null;
+            ShowToast("success", successMessage);
+        }
+        else
+        {
+            _error = r.Error;
+            _errorInSource = true;
+            State.SetStatus(AppStatus.Error, "구문 오류");
+        }
+    }
+
+    private void InsertSample(DataFormat format)
+    {
+        SetSource(format == DataFormat.Json ? SampleData.Json : SampleData.Xml);
+        _direction = ConvertDirection.Auto;
+        _error = null;
+        _loadedFileName = null;
+        if (string.IsNullOrWhiteSpace(_title))
+            _title = format == DataFormat.Json ? "주문 API 응답 데이터 변환" : "도서 카탈로그 XML 변환";
+        ShowToast("info", $"{format.ToDisplay()} 샘플을 삽입했습니다.");
+    }
+
+    private void ClearSource()
+    {
+        SetSource(string.Empty);
+        _error = null;
+        _loadedFileName = null;
+        State.SetStatus(AppStatus.Ready);
+    }
+
+    private async Task SwapAsync()
+    {
+        if (string.IsNullOrEmpty(_result)) return;
+
+        SetSource(_result);
+        _direction = _direction switch
+        {
+            ConvertDirection.JsonToXml => ConvertDirection.XmlToJson,
+            ConvertDirection.XmlToJson => ConvertDirection.JsonToXml,
+            _ => ConvertDirection.Auto,
+        };
+        _result = string.Empty;
+        _resultSourceSnapshot = null;
+        _resultFormat = DataFormat.Unknown;
+        _error = null;
+        _loadedFileName = null;
+        State.SetStatus(AppStatus.Ready);
+        if (_sourceEditor is not null) await _sourceEditor.ScrollToTopAsync();
+        ShowToast("info", "결과를 원본으로 옮겼습니다. 다시 변환해 보세요.");
+    }
+
+    private async Task CopyResultAsync()
+    {
+        try
+        {
+            await ClipboardService.SetTextAsync(_result);
+            ShowToast("success", "결과를 클립보드에 복사했습니다.");
+        }
+        catch (Exception ex)
+        {
+            ShowToast("error", $"복사 실패: {ex.Message}");
+        }
+    }
+
+    // ───────────────────────── 파일 ─────────────────────────
+
+    private async Task OpenFileAsync()
+    {
+        _busy = true;
+        try
+        {
+            var file = await FileService.PickTextFileAsync();
+            if (file is null) return; // 취소
+
+            SetSource(file.Content);
+            _loadedFileName = file.FileName;
+            _title = Truncate(file.NameWithoutExtension, ConvertHistory.TitleMaxLength);
+            _titleInvalid = false;
+            _direction = file.Extension switch
+            {
+                ".json" => ConvertDirection.JsonToXml,
+                ".xml" => ConvertDirection.XmlToJson,
+                _ => ConvertDirection.Auto,
+            };
+            _result = string.Empty;
+            _resultSourceSnapshot = null;
+            _resultFormat = DataFormat.Unknown;
+            _error = null;
+            _currentHistoryId = null;
+            State.SetStatus(AppStatus.Loaded, $"파일 불러옴 · {file.FileName}");
+            if (_sourceEditor is not null) await _sourceEditor.ScrollToTopAsync();
+        }
+        catch (Exception ex)
+        {
+            ShowToast("error", $"파일을 불러오지 못했습니다: {ex.Message}");
+            State.SetStatus(AppStatus.Error, "파일 오류");
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task ExportFileAsync()
+    {
+        if (string.IsNullOrEmpty(_result))
+        {
+            ShowToast("error", "내보낼 변환 결과가 없습니다. 먼저 변환을 실행하세요.");
+            return;
+        }
+
+        _busy = true;
+        try
+        {
+            var fileName = MauiFileService.ToSafeFileName(_title, _resultFormat.FileExtension());
+            var outcome = await FileService.SaveTextFileAsync(fileName, _result);
+
+            if (outcome.Success)
+                ShowToast("success", $"파일을 저장했습니다: {outcome.FilePath}");
+            else if (!outcome.Cancelled)
+                ShowToast("error", $"파일 저장 실패: {outcome.ErrorMessage}");
+        }
+        catch (Exception ex)
+        {
+            ShowToast("error", $"파일 저장 실패: {ex.Message}");
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    // ───────────────────────── 저장 / 내역 ─────────────────────────
+
+    private async Task SaveAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_title))
+        {
+            _titleInvalid = true;
+            ShowToast("error", "작업 제목을 입력하세요.");
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(_source))
+        {
+            ShowToast("error", "저장할 원본 데이터가 없습니다.");
+            return;
+        }
+
+        // 결과가 없거나 원본이 바뀌었으면 저장 전에 다시 변환
+        if (string.IsNullOrEmpty(_result) || IsResultStale)
+        {
+            await ConvertAsync();
+            if (_error is not null)
+            {
+                ShowToast("error", "변환 오류가 있어 저장하지 않았습니다.");
+                return;
+            }
+        }
+
+        _busy = true;
+        try
+        {
+            var item = new ConvertHistory
+            {
+                Id = _currentHistoryId ?? 0,
+                Title = _title.Trim(),
+                Direction = _resultDirection,
+                RootName = BuildOptions().RootName,
+                SourceText = _source,
+                ResultText = _result,
+            };
+            var isUpdate = _currentHistoryId is not null;
+            _currentHistoryId = await Repository.SaveAsync(item);
+            State.SetStatus(AppStatus.Saved);
+            ShowToast("success", isUpdate ? "변환 내역을 수정했습니다." : "변환 내역을 저장했습니다.");
+        }
+        catch (Exception ex)
+        {
+            ShowToast("error", $"저장 실패: {ex.Message}");
+            State.SetStatus(AppStatus.Error, "저장 오류");
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task LoadHistory(ConvertHistory item)
+    {
+        _currentHistoryId = item.Id;
+        _title = item.Title;
+        _titleInvalid = false;
+        _direction = item.Direction;
+        _rootName = item.RootName;
+        _rootNameInvalid = false;
+        SetSource(item.SourceText);
+        _result = item.ResultText;
+        _resultFormat = item.ResultFormat;
+        _resultDirection = item.Direction;
+        _resultSourceSnapshot = item.SourceText;
+        _error = null;
+        _loadedFileName = null;
+        _lastConvertMs = null;
+        State.SetStatus(AppStatus.Loaded, $"불러옴 · {item.Title}");
+
+        if (_sourceEditor is not null) await _sourceEditor.ScrollToTopAsync();
+        if (_resultEditor is not null) await _resultEditor.ScrollToTopAsync();
+    }
+
+    private void OnHistoryDeleted(int id)
+    {
+        // 편집 중이던 항목이 삭제되면 다음 저장은 새 항목으로 INSERT
+        if (_currentHistoryId == id) _currentHistoryId = null;
+        ShowToast("info", "변환 내역을 삭제했습니다.");
+    }
+
+    private void ResetWork()
+    {
+        _currentHistoryId = null;
+        _title = string.Empty;
+        _titleInvalid = false;
+        _direction = ConvertDirection.Auto;
+        _rootName = ConvertOptions.DefaultRootName;
+        _rootNameInvalid = false;
+        _indent = true;
+        _alwaysWrap = false;
+        _omitRoot = false;
+        SetSource(string.Empty);
+        _result = string.Empty;
+        _resultSourceSnapshot = null;
+        _resultFormat = DataFormat.Unknown;
+        _error = null;
+        _loadedFileName = null;
+        _lastConvertMs = null;
+        State.SetStatus(AppStatus.Ready);
+    }
+
+    // ───────────────────────── 토스트 ─────────────────────────
+
+    private int _toastSeq;
+
+    private void ShowToast(string kind, string message)
+    {
+        var toast = new ToastMessage(++_toastSeq, kind, message);
+        _toast = toast;
+        _ = DismissToastLaterAsync(toast);
+    }
+
+    private async Task DismissToastLaterAsync(ToastMessage toast)
+    {
+        await Task.Delay(toast.Kind == "error" ? 5000 : 2600);
+        if (_toast == toast)
+        {
+            _toast = null;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private static string Truncate(string s, int max) => s.Length <= max ? s : s[..max];
+
+    public async ValueTask DisposeAsync()
+    {
+        State.ResetRequested -= OnResetRequested;
+        State.HistoryRequested -= OnHistoryRequested;
+        try
+        {
+            if (_module is not null)
+            {
+                await _module.InvokeVoidAsync("unregisterShortcuts");
+                await _module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { }
+        _selfRef?.Dispose();
+    }
+}

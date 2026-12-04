@@ -1,0 +1,112 @@
+﻿@inherits LayoutComponentBase
+
+<MudThemeProvider Theme="_theme" IsDarkMode="_isDarkMode" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="@(_isDarkMode ? "tiki-dark" : string.Empty)">
+    <MudLayout>
+        <MudAppBar Elevation="1" Color="Color.Surface" Style="border-bottom: 1px solid var(--tiki-border);">
+            <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                           Color="Color.Inherit"
+                           Edge="Edge.Start"
+                           OnClick="ToggleDrawer"
+                           aria-label="메뉴 열기" />
+
+            <MudIcon Icon="@Icons.Material.Filled.SwapHoriz"
+                     Color="Color.Primary"
+                     Class="mr-2" />
+
+            <MudText Typo="Typo.h6" Style="font-weight: 700; letter-spacing: -0.02em;">
+                JSON2XML &amp; XML2JSON Converter
+            </MudText>
+
+            <MudSpacer />
+
+            <MudTooltip Text="@(_isDarkMode ? "라이트 모드로 전환" : "다크 모드로 전환")">
+                <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                               Color="Color.Inherit"
+                               OnClick="ToggleDarkMode"
+                               aria-label="테마 전환" />
+            </MudTooltip>
+
+            <MudTooltip Text="홈 (새 변환 작업으로 초기화)">
+                <MudIconButton Icon="@Icons.Material.Filled.Home"
+                               Color="Color.Primary"
+                               OnClick="ResetWorkspace"
+                               aria-label="초기화" />
+            </MudTooltip>
+        </MudAppBar>
+
+        <MudDrawer @bind-Open="_drawerOpen" Elevation="2" Variant="DrawerVariant.Temporary">
+            <MudDrawerHeader>
+                <div class="d-flex align-center gap-2">
+                    <MudIcon Icon="@Icons.Material.Filled.SwapHoriz" Color="Color.Primary" />
+                    <MudText Typo="Typo.subtitle1" Style="font-weight: 700;">tiki_converter</MudText>
+                </div>
+            </MudDrawerHeader>
+            <MudNavMenu>
+                <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Transform">
+                    JSON ↔ XML 변환기
+                </MudNavLink>
+                <MudNavLink OnClick="ResetWorkspace" Icon="@Icons.Material.Filled.AddCircleOutline">
+                    새 변환 작업
+                </MudNavLink>
+            </MudNavMenu>
+        </MudDrawer>
+
+        <MudMainContent>
+            <CascadingValue Value="_resetVersion" Name="WorkspaceResetVersion">
+                @Body
+            </CascadingValue>
+        </MudMainContent>
+    </MudLayout>
+</div>
+
+@code {
+    private bool _drawerOpen;
+    private bool _isDarkMode;
+    private int _resetVersion;
+
+    private readonly MudTheme _theme = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#1976D2",
+            Secondary = "#0288D1",
+            Background = "#F8F9FA",
+            Surface = "#FFFFFF",
+            AppbarBackground = "#FFFFFF",
+            AppbarText = "#1E293B",
+            TextPrimary = "#1E293B",
+            TextSecondary = "#64748B"
+        },
+        PaletteDark = new PaletteDark
+        {
+            Primary = "#42A5F5",
+            Secondary = "#38BDF8",
+            Background = "#0F172A",
+            Surface = "#1E293B",
+            AppbarBackground = "#1E293B",
+            AppbarText = "#F1F5F9"
+        },
+        Typography = new Typography
+        {
+            Default = new DefaultTypography
+            {
+                FontFamily = ["Pretendard", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"]
+            }
+        }
+    };
+
+    private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
+
+    private void ToggleDarkMode() => _isDarkMode = !_isDarkMode;
+
+    private void ResetWorkspace()
+    {
+        _resetVersion++;
+        _drawerOpen = false;
+    }
+}

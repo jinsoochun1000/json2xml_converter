@@ -1,0 +1,521 @@
+@page "/"
+@page "/converter"
+@inject IConverterService ConverterService
+@inject IHistoryRepository HistoryRepository
+@inject IFileService FileService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject IJSRuntime JS
+
+<div class="tiki-page-shell">
+    @* ② 서브 헤더 및 브레드크럼 *@
+    <div class="tiki-sub-header">
+        <div>
+            <div class="tiki-breadcrumb">Converter &gt; 데이터 변환 &gt; 새 변환 작업</div>
+            <h1 class="tiki-page-title">JSON ↔ XML 변환기</h1>
+            <p class="tiki-page-subtitle">JSON과 XML 데이터를 상호 변환하고 파일로 관리합니다.</p>
+        </div>
+
+        <MudButton Variant="Variant.Outlined"
+                   Color="Color.Default"
+                   StartIcon="@Icons.Material.Filled.ArrowBack"
+                   OnClick="OpenHistoryDialogAsync"
+                   Style="background-color: var(--tiki-surface); font-weight: 600; border-radius: 8px;">
+            목록(히스토리)
+        </MudButton>
+    </div>
+
+    @* ③ 메인 액션 툴바 (3단 대형 버튼 영역) *@
+    <div class="tiki-action-grid">
+        <MudButton Class="tiki-action-btn tiki-action-btn-load"
+                   StartIcon="@Icons.Material.Filled.FolderOpen"
+                   OnClick="LoadFileAsync"
+                   FullWidth="true">
+            파일 불러오기
+        </MudButton>
+
+        <MudButton Class="tiki-action-btn tiki-action-btn-export"
+                   StartIcon="@Icons.Material.Filled.SaveAlt"
+                   OnClick="ExportFileAsync"
+                   FullWidth="true">
+            파일 내보내기
+        </MudButton>
+
+        <MudButton Class="tiki-action-btn tiki-action-btn-convert"
+                   StartIcon="@Icons.Material.Filled.Autorenew"
+                   OnClick="ExecuteConvert"
+                   FullWidth="true">
+            변환 실행
+        </MudButton>
+    </div>
+
+    @* ④ 메타데이터 및 변환 옵션 바 (3열 카드 영역 + 저장) *@
+    <div class="tiki-card tiki-options-bar">
+        <MudGrid Spacing="2" Class="align-center">
+            <MudItem xs="12" md="4">
+                <MudTextField @bind-Value="_jobTitle"
+                              Label="작업 제목 *"
+                              Placeholder="예: 주문 API 응답 데이터 변환"
+                              MaxLength="200"
+                              Counter="200"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense" />
+            </MudItem>
+
+            <MudItem xs="12" sm="6" md="3">
+                <MudSelect @bind-Value="_options.Direction"
+                           Label="변환 방향"
+                           Variant="Variant.Outlined"
+                           Margin="Margin.Dense">
+                    <MudSelectItem Value="ConvertDirection.Auto">자동 감지</MudSelectItem>
+                    <MudSelectItem Value="ConvertDirection.JsonToXml">JSON → XML</MudSelectItem>
+                    <MudSelectItem Value="ConvertDirection.XmlToJson">XML → JSON</MudSelectItem>
+                </MudSelect>
+            </MudItem>
+
+            <MudItem xs="12" sm="6" md="3">
+                <div class="d-flex align-center gap-2">
+                    <MudTextField @bind-Value="_options.RootElementName"
+                                  Label="루트 노드명 (XML)"
+                                  Placeholder="Root"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense" />
+                    <MudCheckBox @bind-Value="_options.PrettyPrint"
+                                 Label="들여쓰기"
+                                 Color="Color.Primary"
+                                 Dense="true"
+                                 Style="white-space: nowrap;" />
+                </div>
+            </MudItem>
+
+            <MudItem xs="12" md="2" Class="d-flex justify-end">
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.Save"
+                           OnClick="SaveHistoryAsync"
+                           FullWidth="true"
+                           Style="height: 40px; font-weight: 600; border-radius: 8px;">
+                    저장
+                </MudButton>
+            </MudItem>
+        </MudGrid>
+    </div>
+
+    @* ⑤ 에디터 툴바 (유틸리티 바) *@
+    <div class="tiki-card tiki-utility-bar">
+        <div class="tiki-utility-group">
+            <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.FormatIndentIncrease" OnClick="FormatSource">
+                포맷팅
+            </MudButton>
+            <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Compress" OnClick="MinifySource">
+                압축
+            </MudButton>
+            <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.SwapHoriz" OnClick="SwapEditors">
+                좌우 스왑
+            </MudButton>
+            <MudButton Size="Size.Small" Variant="Variant.Text" Color="Color.Error" StartIcon="@Icons.Material.Filled.DeleteSweep" OnClick="ClearAll">
+                지우기
+            </MudButton>
+        </div>
+
+        <div class="tiki-utility-group">
+            <MudButton Size="Size.Small" Variant="Variant.Outlined" Color="Color.Primary" OnClick="InsertSampleJson">
+                샘플 JSON
+            </MudButton>
+            <MudButton Size="Size.Small" Variant="Variant.Outlined" Color="Color.Secondary" OnClick="InsertSampleXml">
+                샘플 XML
+            </MudButton>
+            <MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Default" StartIcon="@Icons.Material.Filled.ContentCopy" OnClick="CopyResultAsync">
+                결과 복사
+            </MudButton>
+        </div>
+    </div>
+
+    @* ⑥ 2단 분할 에디터 영역 *@
+    <div class="tiki-editor-grid">
+        @* 좌측 패널: 원본 데이터 입력 *@
+        <div class="tiki-card tiki-editor-panel">
+            <div class="tiki-panel-header">
+                <div class="tiki-panel-title-wrap">
+                    <span class="tiki-bar-indicator tiki-bar-blue"></span>
+                    <span class="tiki-panel-title">원본 데이터 (JSON / XML)</span>
+                </div>
+                <MudChip T="string" Size="Size.Small" Color="@DetectedChipColor" Variant="Variant.Outlined">
+                    감지됨: @DetectedFormatLabel
+                </MudChip>
+            </div>
+
+            <textarea class="tiki-code-textarea"
+                      @bind="_sourceText"
+                      @bind:event="oninput"
+                      placeholder="여기에 JSON 또는 XML 데이터를 입력하거나 상단 [파일 불러오기]를 클릭하세요..."
+                      spellcheck="false"></textarea>
+
+            <div class="tiki-panel-footer">
+                <span>글자 수: @_sourceText.Length.ToString("N0") · 줄 수: @CountLines(_sourceText)</span>
+                <span>UTF-8</span>
+            </div>
+        </div>
+
+        @* 우측 패널: 변환 결과 *@
+        <div class="tiki-card tiki-editor-panel">
+            <div class="tiki-panel-header">
+                <div class="tiki-panel-title-wrap">
+                    <span class="tiki-bar-indicator tiki-bar-sky"></span>
+                    <span class="tiki-panel-title">변환 결과 (XML / JSON)</span>
+                </div>
+                <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Outlined">
+                    @ResultFormatLabel
+                </MudChip>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                <div class="pa-3">
+                    <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Dense="true">
+                        <strong>@_errorMessage</strong>
+                        @if (_errorLine.HasValue)
+                        {
+                            <div>위치: Line @_errorLine, Column @(_errorColumn ?? 0)</div>
+                        }
+                    </MudAlert>
+                </div>
+            }
+
+            <textarea class="tiki-code-textarea tiki-code-readonly"
+                      value="@_resultText"
+                      readonly
+                      placeholder="변환 결과가 이곳에 표시됩니다."
+                      spellcheck="false"></textarea>
+
+            <div class="tiki-panel-footer">
+                <span>글자 수: @_resultText.Length.ToString("N0") · 줄 수: @CountLines(_resultText)</span>
+                <span>Read-Only Preview</span>
+            </div>
+        </div>
+    </div>
+
+    @* ⑦ 하단 상태 표시줄 *@
+    <div class="tiki-card tiki-status-bar">
+        <span>Storage: SQLite Local DB · Format: UTF-8</span>
+        <span class="tiki-status-badge @(_hasError ? "error" : string.Empty)">
+            ● @_statusText
+        </span>
+    </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = "WorkspaceResetVersion")]
+    public int WorkspaceResetVersion { get; set; }
+
+    private int _lastResetVersion;
+    private string _jobTitle = string.Empty;
+    private string _sourceText = string.Empty;
+    private string _resultText = string.Empty;
+    private string? _errorMessage;
+    private int? _errorLine;
+    private int? _errorColumn;
+    private bool _hasError;
+    private string _statusText = "준비됨";
+    private DetectedFormat _resultFormat = DetectedFormat.Unknown;
+    private readonly ConvertOptions _options = new();
+
+    private DetectedFormat DetectedSourceFormat => ConverterService.DetectFormat(_sourceText);
+
+    private string DetectedFormatLabel => DetectedSourceFormat switch
+    {
+        DetectedFormat.Json => "JSON",
+        DetectedFormat.Xml => "XML",
+        _ => "알 수 없음"
+    };
+
+    private Color DetectedChipColor => DetectedSourceFormat switch
+    {
+        DetectedFormat.Json => Color.Primary,
+        DetectedFormat.Xml => Color.Secondary,
+        _ => Color.Default
+    };
+
+    private string ResultFormatLabel => _resultFormat switch
+    {
+        DetectedFormat.Json => "JSON",
+        DetectedFormat.Xml => "XML",
+        _ => "대기 중"
+    };
+
+    protected override void OnParametersSet()
+    {
+        if (WorkspaceResetVersion != _lastResetVersion)
+        {
+            _lastResetVersion = WorkspaceResetVersion;
+            ResetAll();
+        }
+    }
+
+    private void ExecuteConvert()
+    {
+        ClearError();
+        var result = ConverterService.Convert(_sourceText, _options);
+
+        if (result.IsSuccess)
+        {
+            _resultText = result.Output;
+            _resultFormat = result.TargetFormat;
+            _statusText = "변환 완료";
+            Snackbar.Add("데이터 변환이 완료되었습니다.", Severity.Success);
+        }
+        else
+        {
+            _hasError = true;
+            _errorMessage = result.ErrorMessage;
+            _errorLine = result.ErrorLine;
+            _errorColumn = result.ErrorColumn;
+            _statusText = "오류 발생";
+        }
+    }
+
+    private void FormatSource()
+    {
+        ClearError();
+        var result = ConverterService.Format(_sourceText, DetectedSourceFormat);
+        if (result.IsSuccess)
+        {
+            _sourceText = result.Output;
+            _statusText = "포맷팅 완료";
+        }
+        else
+        {
+            SetError(result);
+        }
+    }
+
+    private void MinifySource()
+    {
+        ClearError();
+        var result = ConverterService.Minify(_sourceText, DetectedSourceFormat);
+        if (result.IsSuccess)
+        {
+            _sourceText = result.Output;
+            _statusText = "압축 완료";
+        }
+        else
+        {
+            SetError(result);
+        }
+    }
+
+    private void SwapEditors()
+    {
+        if (string.IsNullOrWhiteSpace(_resultText))
+        {
+            Snackbar.Add("스왑할 변환 결과가 없습니다.", Severity.Warning);
+            return;
+        }
+
+        (_sourceText, _resultText) = (_resultText, _sourceText);
+        ClearError();
+        _statusText = "좌우 스왑 완료";
+    }
+
+    private void ClearAll()
+    {
+        _sourceText = string.Empty;
+        _resultText = string.Empty;
+        _resultFormat = DetectedFormat.Unknown;
+        ClearError();
+        _statusText = "준비됨";
+    }
+
+    private void ResetAll()
+    {
+        _jobTitle = string.Empty;
+        _options.Direction = ConvertDirection.Auto;
+        _options.RootElementName = "Root";
+        _options.PrettyPrint = true;
+        ClearAll();
+    }
+
+    private void InsertSampleJson()
+    {
+        _sourceText = ConverterService.GetSampleJson();
+        if (string.IsNullOrWhiteSpace(_jobTitle))
+            _jobTitle = "샘플 주문 JSON 변환";
+
+        _options.Direction = ConvertDirection.JsonToXml;
+        ClearError();
+        _statusText = "샘플 JSON 로드됨";
+    }
+
+    private void InsertSampleXml()
+    {
+        _sourceText = ConverterService.GetSampleXml();
+        if (string.IsNullOrWhiteSpace(_jobTitle))
+            _jobTitle = "샘플 주문 XML 변환";
+
+        _options.Direction = ConvertDirection.XmlToJson;
+        ClearError();
+        _statusText = "샘플 XML 로드됨";
+    }
+
+    private async Task CopyResultAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_resultText))
+        {
+            Snackbar.Add("복사할 변환 결과가 없습니다.", Severity.Warning);
+            return;
+        }
+
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", _resultText);
+            Snackbar.Add("변환 결과가 클립보드에 복사되었습니다.", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"클립보드 복사 실패: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task LoadFileAsync()
+    {
+        var pickResult = await FileService.PickFileAsync();
+        if (pickResult.IsCancelled)
+            return;
+
+        if (!pickResult.Success)
+        {
+            Snackbar.Add(pickResult.ErrorMessage ?? "파일을 불러오지 못했습니다.", Severity.Error);
+            return;
+        }
+
+        _sourceText = pickResult.Content;
+        _jobTitle = pickResult.FileNameWithoutExtension;
+        _options.Direction = pickResult.Extension switch
+        {
+            ".json" => ConvertDirection.JsonToXml,
+            ".xml" => ConvertDirection.XmlToJson,
+            _ => ConvertDirection.Auto
+        };
+
+        ClearError();
+        _statusText = $"파일 로드됨 ({pickResult.FileName})";
+        Snackbar.Add($"'{pickResult.FileName}' 파일을 불러왔습니다.", Severity.Success);
+    }
+
+    private async Task ExportFileAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_resultText))
+        {
+            Snackbar.Add("내보낼 변환 결과가 없습니다. 먼저 변환을 실행해 주세요.", Severity.Warning);
+            return;
+        }
+
+        var ext = _resultFormat == DetectedFormat.Json ? ".json" : ".xml";
+        var baseName = string.IsNullOrWhiteSpace(_jobTitle) ? "converted_result" : _jobTitle.Trim();
+        var defaultFileName = $"{baseName}{ext}";
+
+        var (success, filePath, errorMessage) = await FileService.SaveFileAsync(defaultFileName, _resultText);
+        if (success)
+        {
+            _statusText = "파일 저장됨";
+            Snackbar.Add($"파일이 저장되었습니다: {filePath}", Severity.Success);
+        }
+        else if (!string.IsNullOrEmpty(errorMessage))
+        {
+            Snackbar.Add(errorMessage, Severity.Error);
+        }
+    }
+
+    private async Task SaveHistoryAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_jobTitle))
+        {
+            Snackbar.Add("작업 제목을 입력해 주세요.", Severity.Warning);
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_sourceText) || string.IsNullOrWhiteSpace(_resultText))
+        {
+            Snackbar.Add("원본 데이터와 변환 결과가 모두 있어야 저장할 수 있습니다.", Severity.Warning);
+            return;
+        }
+
+        var directionLabel = _resultFormat == DetectedFormat.Xml ? "JSON → XML" : "XML → JSON";
+        var item = new ConvertHistoryItem
+        {
+            Title = _jobTitle.Trim(),
+            Direction = directionLabel,
+            RootElementName = string.IsNullOrWhiteSpace(_options.RootElementName) ? "Root" : _options.RootElementName.Trim(),
+            SourceContent = _sourceText,
+            ResultContent = _resultText,
+            CreatedAt = DateTime.Now
+        };
+
+        await HistoryRepository.SaveAsync(item);
+        _statusText = "저장됨";
+        Snackbar.Add("변환 내역이 SQLite DB에 저장되었습니다.", Severity.Success);
+    }
+
+    private async Task OpenHistoryDialogAsync()
+    {
+        var dialogOptions = new DialogOptions
+        {
+            MaxWidth = MaxWidth.Medium,
+            FullWidth = true,
+            CloseOnEscapeKey = true
+        };
+
+        var dialog = await DialogService.ShowAsync<HistoryDialog>("변환 히스토리", dialogOptions);
+        var dialogResult = await dialog.Result;
+
+        if (dialogResult is { Canceled: false, Data: ConvertHistoryItem selected })
+        {
+            _jobTitle = selected.Title;
+            _sourceText = selected.SourceContent;
+            _resultText = selected.ResultContent;
+            _options.RootElementName = selected.RootElementName;
+            _options.Direction = selected.Direction.Contains("JSON → XML")
+                ? ConvertDirection.JsonToXml
+                : ConvertDirection.XmlToJson;
+            _resultFormat = selected.Direction.Contains("JSON → XML")
+                ? DetectedFormat.Xml
+                : DetectedFormat.Json;
+
+            ClearError();
+            _statusText = "히스토리 불러옴";
+            Snackbar.Add($"'{selected.Title}' 작업을 불러왔습니다.", Severity.Info);
+        }
+    }
+
+    private void ClearError()
+    {
+        _hasError = false;
+        _errorMessage = null;
+        _errorLine = null;
+        _errorColumn = null;
+    }
+
+    private void SetError(ConvertResult result)
+    {
+        _hasError = true;
+        _errorMessage = result.ErrorMessage;
+        _errorLine = result.ErrorLine;
+        _errorColumn = result.ErrorColumn;
+        _statusText = "오류 발생";
+    }
+
+    private static int CountLines(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return 0;
+
+        var count = 1;
+        foreach (var ch in text)
+        {
+            if (ch == '\n')
+                count++;
+        }
+
+        return count;
+    }
+}

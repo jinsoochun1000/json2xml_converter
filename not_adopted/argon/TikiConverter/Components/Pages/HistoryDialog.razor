@@ -1,0 +1,128 @@
+@inject IHistoryRepository HistoryRepository
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <div class="d-flex align-center gap-2">
+            <MudIcon Icon="@Icons.Material.Filled.History" Color="Color.Primary" />
+            <MudText Typo="Typo.h6" Style="font-weight: 700;">변환 히스토리 목록</MudText>
+        </div>
+    </TitleContent>
+
+    <DialogContent>
+        <div class="mb-3">
+            <MudTextField @bind-Value="_searchKeyword"
+                          Placeholder="작업 제목 또는 변환 방향 검색..."
+                          Variant="Variant.Outlined"
+                          Margin="Margin.Dense"
+                          Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search"
+                          Immediate="true"
+                          OnKeyUp="OnSearchKeyUp" />
+        </div>
+
+        @if (_loading)
+        {
+            <div class="d-flex justify-center py-6">
+                <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+            </div>
+        }
+        else if (_items.Count == 0)
+        {
+            <MudAlert Severity="Severity.Info" Variant="Variant.Outlined">
+                저장된 변환 내역이 없습니다.
+            </MudAlert>
+        }
+        else
+        {
+            <MudTable Items="_items" Dense="true" Hover="true" Breakpoint="Breakpoint.Sm" Elevation="0"
+                      Style="border: 1px solid var(--tiki-border); border-radius: 8px;">
+                <HeaderContent>
+                    <MudTh>작업 제목</MudTh>
+                    <MudTh>변환 방향</MudTh>
+                    <MudTh>저장 일시</MudTh>
+                    <MudTh Style="text-align: right;">작업</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="작업 제목">
+                        <MudText Typo="Typo.body2" Style="font-weight: 600;">@context.Title</MudText>
+                    </MudTd>
+                    <MudTd DataLabel="변환 방향">
+                        <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Outlined">
+                            @context.Direction
+                        </MudChip>
+                    </MudTd>
+                    <MudTd DataLabel="저장 일시">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">
+                            @context.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                        </MudText>
+                    </MudTd>
+                    <MudTd DataLabel="작업" Style="text-align: right; white-space: nowrap;">
+                        <MudButton Size="Size.Small"
+                                   Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   OnClick="() => SelectItem(context)"
+                                   Class="mr-1">
+                            불러오기
+                        </MudButton>
+                        <MudIconButton Icon="@Icons.Material.Filled.DeleteOutline"
+                                       Size="Size.Small"
+                                       Color="Color.Error"
+                                       OnClick="() => DeleteItemAsync(context)"
+                                       aria-label="삭제" />
+                    </MudTd>
+                </RowTemplate>
+            </MudTable>
+        }
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Close" Variant="Variant.Text">닫기</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    private List<ConvertHistoryItem> _items = [];
+    private string _searchKeyword = string.Empty;
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadItemsAsync();
+    }
+
+    private async Task LoadItemsAsync()
+    {
+        _loading = true;
+        try
+        {
+            _items = await HistoryRepository.GetAllAsync(_searchKeyword);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OnSearchKeyUp(KeyboardEventArgs _)
+    {
+        await LoadItemsAsync();
+    }
+
+    private void SelectItem(ConvertHistoryItem item)
+    {
+        MudDialog.Close(DialogResult.Ok(item));
+    }
+
+    private async Task DeleteItemAsync(ConvertHistoryItem item)
+    {
+        await HistoryRepository.DeleteAsync(item.Id);
+        _items.Remove(item);
+        Snackbar.Add($"'{item.Title}' 내역이 삭제되었습니다.", Severity.Info);
+    }
+
+    private void Close() => MudDialog.Cancel();
+}

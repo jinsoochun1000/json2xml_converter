@@ -1,0 +1,171 @@
+@inject IHistoryRepository Repository
+
+@* 저장된 변환 내역 조회 / 불러오기 / 삭제 모달 *@
+@if (Visible)
+{
+    <div class="modal-backdrop" @onclick="CloseAsync"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="history-title">
+        <header class="modal-header">
+            <div>
+                <h2 id="history-title"><Icon Name="history" /> 변환 내역</h2>
+                <p class="muted">저장된 작업 @(_items.Count)건 · 최신 수정순</p>
+            </div>
+            <button class="icon-btn" title="닫기" @onclick="CloseAsync"><Icon Name="close" /></button>
+        </header>
+
+        <div class="modal-search">
+            <Icon Name="search" Class="search-icon" />
+            <input type="search" placeholder="작업 제목으로 검색"
+                   value="@_keyword" @oninput="OnSearchAsync" maxlength="200" />
+        </div>
+
+        <div class="modal-body">
+            @if (_loading)
+            {
+                <div class="empty-state">불러오는 중…</div>
+            }
+            else if (_error is not null)
+            {
+                <div class="alert alert-error"><Icon Name="error" /> @_error</div>
+            }
+            else if (_items.Count == 0)
+            {
+                <div class="empty-state">
+                    <Icon Name="history" Size="40" />
+                    <p>@(string.IsNullOrWhiteSpace(_keyword) ? "저장된 변환 내역이 없습니다." : "검색 결과가 없습니다.")</p>
+                    <span class="muted">변환 후 [저장] 버튼을 누르면 이곳에 기록됩니다.</span>
+                </div>
+            }
+            else
+            {
+                <ul class="history-list">
+                    @foreach (var item in _items)
+                    {
+                        var isCurrent = item.Id == CurrentId;
+                        <li class="history-item @(isCurrent ? "is-current" : "")" @key="item.Id">
+                            <button class="history-main" @onclick="() => SelectAsync(item)" title="에디터로 불러오기">
+                                <span class="history-title">@item.Title</span>
+                                <span class="history-meta">
+                                    <span class="chip @(item.Direction == ConvertDirection.JsonToXml ? "chip-blue" : "chip-sky")">@item.Direction.ToDisplay()</span>
+                                    <span>@ToLocal(item.UpdatedAt).ToString("yyyy-MM-dd HH:mm")</span>
+                                    <span>원본 @FormatSize(item.SourceText.Length)</span>
+                                    @if (isCurrent) { <span class="chip chip-green">편집 중</span> }
+                                </span>
+                            </button>
+                            @if (_confirmDeleteId == item.Id)
+                            {
+                                <div class="history-actions">
+                                    <button class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(item)">삭제</button>
+                                    <button class="btn btn-sm btn-ghost" @onclick="() => _confirmDeleteId = null">취소</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="history-actions">
+                                    <button class="btn btn-sm btn-outline-primary" @onclick="() => SelectAsync(item)">불러오기</button>
+                                    <button class="icon-btn danger" title="삭제" @onclick="() => _confirmDeleteId = item.Id"><Icon Name="delete" Size="18" /></button>
+                                </div>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private List<ConvertHistory> _items = [];
+    private string _keyword = string.Empty;
+    private bool _loading;
+    private string? _error;
+    private int? _confirmDeleteId;
+    private CancellationTokenSource? _searchDebounce;
+
+    [Parameter] public bool Visible { get; set; }
+    [Parameter] public EventCallback<bool> VisibleChanged { get; set; }
+    [Parameter] public int? CurrentId { get; set; }
+
+    /// <summary>항목 선택(불러오기).</summary>
+    [Parameter] public EventCallback<ConvertHistory> OnSelect { get; set; }
+
+    /// <summary>항목 삭제 완료.</summary>
+    [Parameter] public EventCallback<int> OnDeleted { get; set; }
+
+    private bool _wasVisible;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Visible && !_wasVisible)
+        {
+            _confirmDeleteId = null;
+            await LoadAsync();
+        }
+        _wasVisible = Visible;
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _error = null;
+        try
+        {
+            _items = (await Repository.GetAllAsync(_keyword)).ToList();
+        }
+        catch (Exception ex)
+        {
+            _error = $"내역을 불러오지 못했습니다: {ex.Message}";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OnSearchAsync(ChangeEventArgs e)
+    {
+        _keyword = e.Value?.ToString() ?? string.Empty;
+
+        // 입력 중 과도한 조회를 막기 위한 250ms 디바운스
+        _searchDebounce?.Cancel();
+        var cts = _searchDebounce = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, cts.Token);
+            await LoadAsync();
+        }
+        catch (TaskCanceledException) { }
+    }
+
+    private async Task SelectAsync(ConvertHistory item)
+    {
+        await OnSelect.InvokeAsync(item);
+        await CloseAsync();
+    }
+
+    private async Task DeleteAsync(ConvertHistory item)
+    {
+        try
+        {
+            await Repository.DeleteAsync(item.Id);
+            _items.Remove(item);
+            _confirmDeleteId = null;
+            await OnDeleted.InvokeAsync(item.Id);
+        }
+        catch (Exception ex)
+        {
+            _error = $"삭제하지 못했습니다: {ex.Message}";
+        }
+    }
+
+    private Task CloseAsync() => VisibleChanged.InvokeAsync(false);
+
+    private static DateTime ToLocal(DateTime utc) => DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToLocalTime();
+
+    private static string FormatSize(int chars) => chars switch
+    {
+        < 1000 => $"{chars}자",
+        < 1_000_000 => $"{chars / 1000.0:0.#}K자",
+        _ => $"{chars / 1_000_000.0:0.#}M자",
+    };
+}
