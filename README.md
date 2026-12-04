@@ -25,15 +25,16 @@ JSON ↔ XML 양방향 변환 데스크톱 앱입니다. **.NET MAUI Blazor Hybr
 
 ```powershell
 # 앱: 반드시 앱 프로젝트 폴더에서 TFM을 지정해 빌드합니다
-cd Json2XmlConverter
+cd v1_opus55/tiki_json2xml_converter
 dotnet build -f net10.0-windows10.0.19041.0
 dotnet run   -f net10.0-windows10.0.19041.0
 
-# 단위 테스트: 저장소 루트에서
-dotnet test Json2XmlConverter.Tests
+# 단위 테스트: v1_opus55 폴더에서
+cd v1_opus55
+dotnet test tiki_json2xml_converter.Tests
 ```
 
-- **Visual Studio**에서는 `Json2XmlConverter.slnx`를 엽니다. 시작 프로젝트는 `Json2XmlConverter`, 실행 대상은 `Windows Machine`으로 지정합니다.
+- **Visual Studio**에서는 `tiki_json2xml_converter.slnx`를 엽니다. 시작 프로젝트는 `tiki_json2xml_converter`, 실행 대상은 `Windows Machine`으로 지정합니다.
 - **주의:** 루트에서 `dotnet build -f net10.0-windows10.0.19041.0`처럼 솔루션 전체에 TFM을 지정하면 실패합니다. 테스트 프로젝트(`net10.0`)에는 그 TFM이 없기 때문입니다.
 - **디버그 빌드**에서는 BlazorWebView 개발자 도구가 켜집니다. 앱 창에서 `F12`(또는 `Ctrl+Shift+I`)로 DevTools를 열 수 있습니다.
 
@@ -58,14 +59,13 @@ dotnet test Json2XmlConverter.Tests
 
 ```
 v1_opus55/
- ├─ Json2XmlConverter.slnx           솔루션 (앱 + 테스트)
- ├─ README.md                        이 문서
+ ├─ tiki_json2xml_converter.slnx     솔루션 (앱 + 테스트)
  ├─ prompt.md                        (비어 있음)
  ├─ doc/                             작업 지시/결과 기록
  │   ├─ prompt_YYMMDD_HHMM.md         받은 지시 원문 (최초 명세: prompt_261203_1354.md)
  │   ├─ result_YYMMDD_HHMM.md         변경 파일, 판단 근거, 남은 이슈
  │   └─ screenshot/                   화면 캡처
- ├─ Json2XmlConverter/               MAUI Blazor Hybrid 앱
+ ├─ tiki_json2xml_converter/         MAUI Blazor Hybrid 앱
  │   ├─ MauiProgram.cs                DI 등록, DB 생성
  │   ├─ App.xaml(.cs), MainPage.xaml  창 생성 → BlazorWebView 호스트
  │   ├─ Components/
@@ -91,7 +91,7 @@ v1_opus55/
  │   ├─ Platforms/    플랫폼별 진입점·매니페스트
  │   ├─ Resources/    AppIcon(appicon.svg 배경 + appiconfg.png 로고), Splash(splash.png), Fonts, Images, Raw
  │   └─ wwwroot/      index.html, css/app.css(테마 변수), js/app.js(JS interop), lib/(bootstrap, bootstrap-icons)
- └─ Json2XmlConverter.Tests/         xUnit (앱 소스를 링크로 포함)
+ └─ tiki_json2xml_converter.Tests/   xUnit (앱 소스를 링크로 포함)
      ├─ ConverterServiceTests.cs
      └─ FileHelpersTests.cs
 ```
@@ -203,7 +203,7 @@ Services ── ConverterService (순수 .NET) ── Newtonsoft / System.Xml
 ### 6.1 SQLite
 
 - 경로: `FileSystem.AppDataDirectory/converter.db`
-  - Windows 비패키지 앱 기준: `%LOCALAPPDATA%\User Name\com.companyname.json2xmlconverter\Data\converter.db`
+  - Windows 비패키지 앱 기준: `%LOCALAPPDATA%\User Name\com.companyname.tiki_json2xml_converter\Data\converter.db`
   - 앱 시작 시 `EnsureCreated()`로 생성합니다.
 - 테이블 `ConvertHistory`:
 
@@ -259,7 +259,7 @@ Services ── ConverterService (순수 .NET) ── Newtonsoft / System.Xml
 - 테스트 프로젝트는 일반 `net10.0`이라 MAUI 앱 프로젝트를 직접 참조할 수 없습니다. 그래서 MAUI 의존성이 없는 아래 소스를 `<Compile Include=... Link=...>`로 포함합니다.
   - `Models/ConvertDirection.cs`, `ConvertOptions.cs`, `ConvertResult.cs`
   - `Services/IConverterService.cs`, `ConverterService.cs`, `FileHelpers.cs`
-- **새 순수 로직 파일을 테스트하려면** `Json2XmlConverter.Tests.csproj`에 링크를 추가하세요. 링크한 파일이 MAUI API를 참조하면 테스트 빌드가 깨집니다.
+- **새 순수 로직 파일을 테스트하려면** `tiki_json2xml_converter.Tests.csproj`에 링크를 추가하세요. 링크한 파일이 MAUI API를 참조하면 테스트 빌드가 깨집니다.
 - 현재 테스트는 **61개이고 모두 통과**합니다(2026-12-03 기준). 다루는 범위는 다음과 같습니다.
   - 명세 샘플 1~5: 주문 JSON, 최상위 배열, book XML + 타입 추론, 잘못된 JSON/XML의 줄·열, DTD 거부
   - 이름 인코딩, `#text`/CDATA, `json:Array`, 왕복 변환, 타입 추론 경계값, Pretty/Minify
@@ -313,7 +313,7 @@ DB 스키마는 바꿀 필요가 없습니다. 옵션은 `OptionsJson`에 JSON�
 - **대용량:** 매 입력마다 textarea 전체 텍스트가 .NET으로 넘어가므로, 수 MB 이상에서는 편집 반응이 느려집니다.
 - **자동 감지:** 첫 글자만 봅니다. `123`, `"abc"` 같은 스칼라 JSON은 판별하지 않습니다.
 - **네임스페이스 접두사:** 선언되지 않은 접두사(`a:b`) 키는 Newtonsoft 오류가 그대로 표시됩니다.
-- **템플릿 기본값:** `ApplicationId`(`com.companyname.json2xmlconverter`)와 `Package.appxmanifest`의 Publisher(`CN=User Name`)는 템플릿 값입니다. 배포 전에 바꿔야 합니다.
+- **템플릿 기본값:** `ApplicationId`(`com.companyname.tiki_json2xml_converter`)와 `Package.appxmanifest`의 Publisher(`CN=User Name`)는 템플릿 값입니다. 배포 전에 바꿔야 합니다.
 
 ---
 
@@ -321,8 +321,7 @@ DB 스키마는 바꿀 필요가 없습니다. 옵션은 `OptionsJson`에 JSON�
 
 | 증상 | 원인 / 해결 |
 |---|---|
-| 루트에서 `-f net10.0-windows…` 빌드 실패 | 테스트 프로젝트에 그 TFM이 없습니다. `Json2XmlConverter/` 폴더에서 빌드하세요. |
+| 루트에서 `-f net10.0-windows…` 빌드 실패 | 테스트 프로젝트에 그 TFM이 없습니다. `tiki_json2xml_converter/` 폴더에서 빌드하세요. |
 | CommunityToolkit.Maui 업데이트 후 빌드 실패 | 17.x는 net11 전용입니다. 16.0.0을 유지하세요. |
 | 테스트 빌드에서 `FileSystem`/`Preferences`를 찾을 수 없음 | 링크된 소스에 MAUI API가 들어갔습니다. MAUI 의존 코드는 다른 서비스로 옮기세요. |
 | 컬럼을 추가했는데 DB에 반영되지 않음 | `EnsureCreated`의 한계입니다. DB 파일을 지우거나 마이그레이션으로 전환하세요. |
-| `bin/`, `obj/`, `.vs/`가 git에 잡힘 | 상위 폴더의 `gitignore` 파일 이름에 점이 빠져 Git이 읽지 않습니다. `.gitignore`로 이름을 바꾸세요. 현재는 `Json2XmlConverter/.gitignore`만 적용되어 테스트 프로젝트의 `bin`/`obj`와 루트 `.vs`가 제외되지 않습니다. |
