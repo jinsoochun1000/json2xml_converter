@@ -5,7 +5,7 @@ namespace tiki_json2xml_converter.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    public const string DatabaseFileName = "converter.db";
+    public const string DatabaseFileName = "tiki_json2xml.db";
 
     public DbSet<ConvertHistory> Histories => Set<ConvertHistory>();
 

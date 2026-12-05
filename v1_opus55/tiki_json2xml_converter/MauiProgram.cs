@@ -22,8 +22,8 @@ public static class MauiProgram
 
 		builder.Services.AddMauiBlazorWebView();
 
-		// ---- 데이터 (SQLite: AppDataDirectory/converter.db)
-		var dbPath = Path.Combine(FileSystem.AppDataDirectory, AppDbContext.DatabaseFileName);
+        // ---- 데이터 (SQLite: AppDataDirectory/tiki_json2xml.db)
+        var dbPath = Path.Combine(FileSystem.AppDataDirectory, AppDbContext.DatabaseFileName);
 		builder.Services.AddDbContextFactory<AppDbContext>(o => o.UseSqlite($"Data Source={dbPath}"));
 
 		// ---- 상태가 없는 서비스: Singleton
