@@ -1,0 +1,1770 @@
+{
+  "organization": "넥스트젠 테크놀로지 주식회사",
+  "fiscal_year": 2026,
+  "departments": [
+    {
+      "department_id": "DEPT-01",
+      "department_name": "플랫폼개발본부",
+      "location": "판교 R&D센터 12층",
+      "budget_krw": 2000000000,
+      "headcount": 10,
+      "employees": [
+        {
+          "employee_id": "EMP-2026-0001",
+          "full_name": "강윤서",
+          "email": "emp0001@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L6",
+          "hire_date": "2024-08-04",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kafka",
+            "Python",
+            "Go",
+            "AWS",
+            "GraphQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.17
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.14
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-388",
+              "role_in_project": "Tech Lead",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0002",
+          "full_name": "홍윤서",
+          "email": "emp0002@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L3",
+          "hire_date": "2020-03-16",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kubernetes",
+            "React",
+            "TypeScript",
+            "AWS",
+            "Terraform",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.04
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.28
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-666",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0003",
+          "full_name": "박주원",
+          "email": "emp0003@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L6",
+          "hire_date": "2025-03-02",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Terraform",
+            "Docker",
+            "GraphQL",
+            "Go",
+            "Kubernetes"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.32
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.6
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-474",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0004",
+          "full_name": "조지아",
+          "email": "emp0004@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L6",
+          "hire_date": "2024-08-10",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Python",
+            "GraphQL",
+            "Kubernetes"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.27
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.57
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-252",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0005",
+          "full_name": "안현우",
+          "email": "emp0005@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L5",
+          "hire_date": "2020-10-27",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Terraform",
+            "React",
+            "GraphQL",
+            "TypeScript",
+            "Kafka",
+            "PostgreSQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.24
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.43
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-789",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0006",
+          "full_name": "신준서",
+          "email": "emp0006@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L3",
+          "hire_date": "2024-04-27",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Docker",
+            "Terraform",
+            "GraphQL",
+            "PyTorch",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.38
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.67
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-734",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0007",
+          "full_name": "정하은",
+          "email": "emp0007@nextgentech.co.kr",
+          "role": "Staff Software Engineer",
+          "level": "L3",
+          "hire_date": "2021-02-20",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kafka",
+            "TypeScript",
+            "AWS"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.33
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.47
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-893",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0008",
+          "full_name": "황서연",
+          "email": "emp0008@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L4",
+          "hire_date": "2024-10-25",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PostgreSQL",
+            "TypeScript",
+            "Kafka",
+            "GraphQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.25
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.51
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-645",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0009",
+          "full_name": "송수빈",
+          "email": "emp0009@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L5",
+          "hire_date": "2024-06-06",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PyTorch",
+            "React",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.75
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.79
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-821",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0010",
+          "full_name": "황시우",
+          "email": "emp0010@nextgentech.co.kr",
+          "role": "Product Designer",
+          "level": "L5",
+          "hire_date": "2025-04-14",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "React",
+            "Go",
+            "Terraform",
+            "PostgreSQL",
+            "AWS"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.65
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.36
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-394",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "department_id": "DEPT-02",
+      "department_name": "인공지능연구소",
+      "location": "판교 R&D센터 14층",
+      "budget_krw": 4700000000,
+      "headcount": 10,
+      "employees": [
+        {
+          "employee_id": "EMP-2026-0011",
+          "full_name": "오하준",
+          "email": "emp0011@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L5",
+          "hire_date": "2024-05-16",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PyTorch",
+            "PostgreSQL",
+            "React",
+            "Docker"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.22
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.65
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-700",
+              "role_in_project": "Tech Lead",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0012",
+          "full_name": "윤서연",
+          "email": "emp0012@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L4",
+          "hire_date": "2021-08-11",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Go",
+            "AWS",
+            "TypeScript"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.38
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.79
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-105",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0013",
+          "full_name": "강유진",
+          "email": "emp0013@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L6",
+          "hire_date": "2024-05-09",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "React",
+            "TypeScript",
+            "GraphQL",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.52
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.58
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-840",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0014",
+          "full_name": "강유진",
+          "email": "emp0014@nextgentech.co.kr",
+          "role": "Data Engineer",
+          "level": "L4",
+          "hire_date": "2019-05-29",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kafka",
+            "Kubernetes",
+            "React",
+            "Python",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.48
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.36
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-756",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0015",
+          "full_name": "안윤서",
+          "email": "emp0015@nextgentech.co.kr",
+          "role": "Senior Backend Developer",
+          "level": "L6",
+          "hire_date": "2022-01-22",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Go",
+            "TypeScript",
+            "Kubernetes",
+            "Kafka"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.21
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.11
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-445",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0016",
+          "full_name": "류도윤",
+          "email": "emp0016@nextgentech.co.kr",
+          "role": "Senior Backend Developer",
+          "level": "L6",
+          "hire_date": "2023-10-18",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Go",
+            "AWS",
+            "GraphQL",
+            "Kubernetes",
+            "PostgreSQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.26
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.11
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-492",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0017",
+          "full_name": "권예준",
+          "email": "emp0017@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L5",
+          "hire_date": "2025-07-13",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "React",
+            "Docker",
+            "TypeScript"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.19
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.21
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-414",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0018",
+          "full_name": "서지호",
+          "email": "emp0018@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L5",
+          "hire_date": "2020-04-25",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "TypeScript",
+            "Terraform",
+            "PyTorch",
+            "Docker",
+            "Kubernetes"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.12
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.99
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-482",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0019",
+          "full_name": "송윤서",
+          "email": "emp0019@nextgentech.co.kr",
+          "role": "Data Engineer",
+          "level": "L4",
+          "hire_date": "2021-10-10",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PostgreSQL",
+            "Kafka",
+            "GraphQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.29
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.2
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-948",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0020",
+          "full_name": "안도윤",
+          "email": "emp0020@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L4",
+          "hire_date": "2020-11-04",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PostgreSQL",
+            "Kafka",
+            "Go",
+            "PyTorch",
+            "Docker"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.72
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.83
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-564",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "department_id": "DEPT-03",
+      "department_name": "프로덕트디자인실",
+      "location": "서울 강남오피스 8층",
+      "budget_krw": 4500000000,
+      "headcount": 10,
+      "employees": [
+        {
+          "employee_id": "EMP-2026-0021",
+          "full_name": "신하준",
+          "email": "emp0021@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L3",
+          "hire_date": "2025-04-07",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Docker",
+            "React",
+            "Python",
+            "AWS",
+            "GraphQL",
+            "PostgreSQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.6
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.17
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-533",
+              "role_in_project": "Tech Lead",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0022",
+          "full_name": "박채원",
+          "email": "emp0022@nextgentech.co.kr",
+          "role": "Staff Software Engineer",
+          "level": "L3",
+          "hire_date": "2024-04-17",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "React",
+            "AWS",
+            "Kubernetes"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.61
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.68
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-530",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0023",
+          "full_name": "서하준",
+          "email": "emp0023@nextgentech.co.kr",
+          "role": "Data Engineer",
+          "level": "L6",
+          "hire_date": "2023-03-19",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Docker",
+            "GraphQL",
+            "PostgreSQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.52
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.21
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-650",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0024",
+          "full_name": "안현우",
+          "email": "emp0024@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L4",
+          "hire_date": "2019-01-15",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "React",
+            "Kafka",
+            "PostgreSQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.43
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.32
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-454",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0025",
+          "full_name": "장도윤",
+          "email": "emp0025@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L3",
+          "hire_date": "2019-05-12",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Terraform",
+            "Python",
+            "PyTorch",
+            "GraphQL",
+            "Go",
+            "Docker"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.03
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.7
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-993",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0026",
+          "full_name": "윤서연",
+          "email": "emp0026@nextgentech.co.kr",
+          "role": "Product Designer",
+          "level": "L6",
+          "hire_date": "2021-08-17",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Python",
+            "Kubernetes",
+            "PostgreSQL",
+            "React"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.65
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.62
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-691",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0027",
+          "full_name": "한하은",
+          "email": "emp0027@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L4",
+          "hire_date": "2024-11-05",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "AWS",
+            "React",
+            "Docker",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.76
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.92
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-741",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0028",
+          "full_name": "신채원",
+          "email": "emp0028@nextgentech.co.kr",
+          "role": "Product Designer",
+          "level": "L3",
+          "hire_date": "2022-11-11",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PostgreSQL",
+            "TypeScript",
+            "AWS",
+            "Terraform",
+            "Kubernetes",
+            "Kafka"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.15
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.53
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-969",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0029",
+          "full_name": "임현우",
+          "email": "emp0029@nextgentech.co.kr",
+          "role": "Data Engineer",
+          "level": "L6",
+          "hire_date": "2019-08-25",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "AWS",
+            "PostgreSQL",
+            "Docker",
+            "Kubernetes",
+            "GraphQL",
+            "Go"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.16
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.17
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-560",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0030",
+          "full_name": "박채원",
+          "email": "emp0030@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L4",
+          "hire_date": "2019-07-31",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "AWS",
+            "Docker",
+            "Terraform",
+            "Python",
+            "Go"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.64
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.75
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-672",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "department_id": "DEPT-04",
+      "department_name": "글로벌비즈니스팀",
+      "location": "서울 강남오피스 10층",
+      "budget_krw": 1700000000,
+      "headcount": 10,
+      "employees": [
+        {
+          "employee_id": "EMP-2026-0031",
+          "full_name": "조시우",
+          "email": "emp0031@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L3",
+          "hire_date": "2021-05-17",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "GraphQL",
+            "Go",
+            "Kafka",
+            "PyTorch"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.48
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.46
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-345",
+              "role_in_project": "Tech Lead",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0032",
+          "full_name": "한지민",
+          "email": "emp0032@nextgentech.co.kr",
+          "role": "Product Designer",
+          "level": "L6",
+          "hire_date": "2024-12-25",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "React",
+            "GraphQL",
+            "TypeScript",
+            "PostgreSQL",
+            "Kafka"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.08
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.52
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-959",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0033",
+          "full_name": "조수빈",
+          "email": "emp0033@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L6",
+          "hire_date": "2019-07-07",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "GraphQL",
+            "Kubernetes",
+            "Python",
+            "React"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.75
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.75
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-402",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0034",
+          "full_name": "조시우",
+          "email": "emp0034@nextgentech.co.kr",
+          "role": "Senior Backend Developer",
+          "level": "L6",
+          "hire_date": "2025-05-22",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kafka",
+            "PostgreSQL",
+            "TypeScript",
+            "React"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.77
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.77
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-571",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0035",
+          "full_name": "오서현",
+          "email": "emp0035@nextgentech.co.kr",
+          "role": "Senior Backend Developer",
+          "level": "L6",
+          "hire_date": "2021-01-23",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PostgreSQL",
+            "Python",
+            "Go"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.04
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.47
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-962",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0036",
+          "full_name": "윤지훈",
+          "email": "emp0036@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L4",
+          "hire_date": "2019-02-07",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PostgreSQL",
+            "Kafka",
+            "TypeScript",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.51
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.92
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-775",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0037",
+          "full_name": "김민준",
+          "email": "emp0037@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L6",
+          "hire_date": "2019-02-18",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "PostgreSQL",
+            "React",
+            "GraphQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.01
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.71
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-925",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0038",
+          "full_name": "최지우",
+          "email": "emp0038@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L4",
+          "hire_date": "2021-09-14",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Terraform",
+            "PostgreSQL",
+            "React",
+            "TypeScript"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.64
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.44
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-515",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0039",
+          "full_name": "류하은",
+          "email": "emp0039@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L4",
+          "hire_date": "2022-05-13",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Docker",
+            "GraphQL",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.32
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.6
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-157",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0040",
+          "full_name": "김서현",
+          "email": "emp0040@nextgentech.co.kr",
+          "role": "Staff Software Engineer",
+          "level": "L6",
+          "hire_date": "2023-11-13",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Terraform",
+            "Go",
+            "PostgreSQL",
+            "Python",
+            "PyTorch"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.72
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.9
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-586",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "department_id": "DEPT-05",
+      "department_name": "피플앤컬처실",
+      "location": "서울 강남오피스 9층",
+      "budget_krw": 4300000000,
+      "headcount": 10,
+      "employees": [
+        {
+          "employee_id": "EMP-2026-0041",
+          "full_name": "박예준",
+          "email": "emp0041@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L3",
+          "hire_date": "2021-01-04",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Python",
+            "PyTorch",
+            "Terraform",
+            "Kubernetes",
+            "AWS"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.24
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.32
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-954",
+              "role_in_project": "Tech Lead",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0042",
+          "full_name": "송시우",
+          "email": "emp0042@nextgentech.co.kr",
+          "role": "Product Designer",
+          "level": "L4",
+          "hire_date": "2019-11-18",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Python",
+            "Go",
+            "AWS",
+            "PyTorch",
+            "Docker"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.48
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.96
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-506",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0043",
+          "full_name": "김예준",
+          "email": "emp0043@nextgentech.co.kr",
+          "role": "Data Engineer",
+          "level": "L6",
+          "hire_date": "2024-07-02",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "TypeScript",
+            "PostgreSQL",
+            "AWS",
+            "Terraform"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.54
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.44
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-890",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0044",
+          "full_name": "임하은",
+          "email": "emp0044@nextgentech.co.kr",
+          "role": "DevOps Architect",
+          "level": "L3",
+          "hire_date": "2019-12-03",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kubernetes",
+            "AWS",
+            "GraphQL",
+            "Docker",
+            "TypeScript"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.09
+            },
+            {
+              "year": 2025,
+              "rating": "A",
+              "bonus_multiplier": 1.95
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-555",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0045",
+          "full_name": "장지우",
+          "email": "emp0045@nextgentech.co.kr",
+          "role": "Senior Backend Developer",
+          "level": "L3",
+          "hire_date": "2021-02-06",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kafka",
+            "PostgreSQL",
+            "Docker",
+            "Terraform",
+            "AWS",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "A",
+              "bonus_multiplier": 1.07
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.18
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-712",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0046",
+          "full_name": "서민준",
+          "email": "emp0046@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L6",
+          "hire_date": "2023-05-08",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "GraphQL",
+            "PostgreSQL",
+            "PyTorch"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.42
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.44
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-242",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0047",
+          "full_name": "임예준",
+          "email": "emp0047@nextgentech.co.kr",
+          "role": "Product Designer",
+          "level": "L4",
+          "hire_date": "2019-09-17",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "AWS",
+            "React",
+            "GraphQL",
+            "Docker"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.63
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.33
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-352",
+              "role_in_project": "Contributor",
+              "allocation_pct": 100
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0048",
+          "full_name": "황지아",
+          "email": "emp0048@nextgentech.co.kr",
+          "role": "Product Manager",
+          "level": "L4",
+          "hire_date": "2024-02-19",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Kubernetes",
+            "React",
+            "Python"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.27
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.44
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-982",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0049",
+          "full_name": "권시우",
+          "email": "emp0049@nextgentech.co.kr",
+          "role": "Product Designer",
+          "level": "L4",
+          "hire_date": "2022-05-15",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "Terraform",
+            "PyTorch",
+            "Kafka",
+            "TypeScript",
+            "Kubernetes"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "S",
+              "bonus_multiplier": 1.77
+            },
+            {
+              "year": 2025,
+              "rating": "S",
+              "bonus_multiplier": 1.76
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-748",
+              "role_in_project": "Contributor",
+              "allocation_pct": 80
+            }
+          ]
+        },
+        {
+          "employee_id": "EMP-2026-0050",
+          "full_name": "류하은",
+          "email": "emp0050@nextgentech.co.kr",
+          "role": "ML Research Scientist",
+          "level": "L6",
+          "hire_date": "2022-02-22",
+          "employment_type": "FULL_TIME",
+          "skills": [
+            "TypeScript",
+            "Go",
+            "Terraform",
+            "PyTorch",
+            "Kubernetes",
+            "GraphQL"
+          ],
+          "performance_reviews": [
+            {
+              "year": 2024,
+              "rating": "B+",
+              "bonus_multiplier": 1.02
+            },
+            {
+              "year": 2025,
+              "rating": "A+",
+              "bonus_multiplier": 1.52
+            }
+          ],
+          "projects": [
+            {
+              "project_code": "PRJ-825",
+              "role_in_project": "Contributor",
+              "allocation_pct": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

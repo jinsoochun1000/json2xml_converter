@@ -1,0 +1,2842 @@
+{
+  "facility_id": "FAC-SEOUL-01",
+  "facility_name": "서울 스마트 제조 제1공장",
+  "sampling_interval_sec": 60,
+  "devices": [
+    {
+      "device_id": "DEV-101",
+      "device_type": "ROBOTIC_ARM",
+      "zone": "ZONE-2",
+      "firmware_version": "v1.3.9",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 35.55,
+            "vibration_mm_s": 2.074,
+            "power_consumption_kw": 12.53,
+            "rpm": 2575,
+            "humidity_pct": 63.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 62.65,
+            "vibration_mm_s": 3.995,
+            "power_consumption_kw": 17.41,
+            "rpm": 2583,
+            "humidity_pct": 36.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 57.7,
+            "vibration_mm_s": 3.157,
+            "power_consumption_kw": 15.36,
+            "rpm": 3004,
+            "humidity_pct": 57.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 55.22,
+            "vibration_mm_s": 3.981,
+            "power_consumption_kw": 14.83,
+            "rpm": 2120,
+            "humidity_pct": 59.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 71.14,
+            "vibration_mm_s": 0.507,
+            "power_consumption_kw": 21.34,
+            "rpm": 1798,
+            "humidity_pct": 56.3
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 59.79,
+            "vibration_mm_s": 3.24,
+            "power_consumption_kw": 9.07,
+            "rpm": 2824,
+            "humidity_pct": 59.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 42.91,
+            "vibration_mm_s": 1.097,
+            "power_consumption_kw": 19.45,
+            "rpm": 2194,
+            "humidity_pct": 39.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.93,
+            "vibration_mm_s": 4.237,
+            "power_consumption_kw": 14.01,
+            "rpm": 2916,
+            "humidity_pct": 63.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 38.72,
+            "vibration_mm_s": 3.484,
+            "power_consumption_kw": 12.49,
+            "rpm": 1784,
+            "humidity_pct": 54.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 63.1,
+            "vibration_mm_s": 2.407,
+            "power_consumption_kw": 19.34,
+            "rpm": 1181,
+            "humidity_pct": 40.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 52.59,
+            "vibration_mm_s": 1.244,
+            "power_consumption_kw": 16.44,
+            "rpm": 2311,
+            "humidity_pct": 46.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 58.1,
+            "vibration_mm_s": 2.1,
+            "power_consumption_kw": 18.28,
+            "rpm": 2154,
+            "humidity_pct": 42.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.74,
+            "vibration_mm_s": 1.541,
+            "power_consumption_kw": 6.69,
+            "rpm": 1588,
+            "humidity_pct": 41.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 67.32,
+            "vibration_mm_s": 4.569,
+            "power_consumption_kw": 17.03,
+            "rpm": 1584,
+            "humidity_pct": 37.6
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 56.06,
+            "vibration_mm_s": 3.506,
+            "power_consumption_kw": 23.47,
+            "rpm": 2948,
+            "humidity_pct": 50.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-102",
+      "device_type": "CONVEYOR_BELT",
+      "zone": "ZONE-3",
+      "firmware_version": "v3.4.14",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 44.9,
+            "vibration_mm_s": 0.943,
+            "power_consumption_kw": 1.82,
+            "rpm": 2987,
+            "humidity_pct": 34.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 36.98,
+            "vibration_mm_s": 0.356,
+            "power_consumption_kw": 8.07,
+            "rpm": 1317,
+            "humidity_pct": 52.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 67.75,
+            "vibration_mm_s": 0.582,
+            "power_consumption_kw": 1.78,
+            "rpm": 1964,
+            "humidity_pct": 46.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.16,
+            "vibration_mm_s": 0.967,
+            "power_consumption_kw": 2.66,
+            "rpm": 2756,
+            "humidity_pct": 34.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 37.84,
+            "vibration_mm_s": 2.411,
+            "power_consumption_kw": 14.48,
+            "rpm": 1019,
+            "humidity_pct": 35.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 70.28,
+            "vibration_mm_s": 4.561,
+            "power_consumption_kw": 3.42,
+            "rpm": 1816,
+            "humidity_pct": 34.1
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 68.25,
+            "vibration_mm_s": 2.95,
+            "power_consumption_kw": 19.29,
+            "rpm": 1724,
+            "humidity_pct": 57.1
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.55,
+            "vibration_mm_s": 4.37,
+            "power_consumption_kw": 8.19,
+            "rpm": 3210,
+            "humidity_pct": 64.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 48.28,
+            "vibration_mm_s": 3.019,
+            "power_consumption_kw": 15.22,
+            "rpm": 1206,
+            "humidity_pct": 63.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 44.04,
+            "vibration_mm_s": 1.092,
+            "power_consumption_kw": 16.36,
+            "rpm": 1443,
+            "humidity_pct": 38.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 59.01,
+            "vibration_mm_s": 0.836,
+            "power_consumption_kw": 10.69,
+            "rpm": 3232,
+            "humidity_pct": 46.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 36.42,
+            "vibration_mm_s": 1.454,
+            "power_consumption_kw": 7.86,
+            "rpm": 2659,
+            "humidity_pct": 32.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 45.15,
+            "vibration_mm_s": 1.343,
+            "power_consumption_kw": 19.3,
+            "rpm": 3215,
+            "humidity_pct": 53.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 75.61,
+            "vibration_mm_s": 2.098,
+            "power_consumption_kw": 13.75,
+            "rpm": 3452,
+            "humidity_pct": 35.2
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 46.56,
+            "vibration_mm_s": 0.769,
+            "power_consumption_kw": 2.84,
+            "rpm": 2059,
+            "humidity_pct": 50.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-103",
+      "device_type": "HVAC_CHILLER",
+      "zone": "ZONE-4",
+      "firmware_version": "v1.2.15",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 40.41,
+            "vibration_mm_s": 3.337,
+            "power_consumption_kw": 17.24,
+            "rpm": 1915,
+            "humidity_pct": 47.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 56.48,
+            "vibration_mm_s": 0.478,
+            "power_consumption_kw": 2.4,
+            "rpm": 2569,
+            "humidity_pct": 55.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 61.26,
+            "vibration_mm_s": 0.222,
+            "power_consumption_kw": 6.65,
+            "rpm": 3561,
+            "humidity_pct": 59.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.02,
+            "vibration_mm_s": 4.569,
+            "power_consumption_kw": 23.99,
+            "rpm": 3553,
+            "humidity_pct": 58.7
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.07,
+            "vibration_mm_s": 3.687,
+            "power_consumption_kw": 5.44,
+            "rpm": 2925,
+            "humidity_pct": 52.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 74.85,
+            "vibration_mm_s": 0.953,
+            "power_consumption_kw": 14.67,
+            "rpm": 3400,
+            "humidity_pct": 58.5
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 77.15,
+            "vibration_mm_s": 2.309,
+            "power_consumption_kw": 10.69,
+            "rpm": 2115,
+            "humidity_pct": 53.5
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 72.31,
+            "vibration_mm_s": 1.65,
+            "power_consumption_kw": 17.11,
+            "rpm": 1980,
+            "humidity_pct": 53.2
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 52.42,
+            "vibration_mm_s": 3.674,
+            "power_consumption_kw": 2.33,
+            "rpm": 1160,
+            "humidity_pct": 41.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 49.06,
+            "vibration_mm_s": 4.66,
+            "power_consumption_kw": 10.59,
+            "rpm": 2907,
+            "humidity_pct": 58.9
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 35.05,
+            "vibration_mm_s": 4.186,
+            "power_consumption_kw": 11.89,
+            "rpm": 1022,
+            "humidity_pct": 36.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.74,
+            "vibration_mm_s": 3.655,
+            "power_consumption_kw": 15.57,
+            "rpm": 1011,
+            "humidity_pct": 37.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 58.89,
+            "vibration_mm_s": 4.46,
+            "power_consumption_kw": 11.36,
+            "rpm": 2785,
+            "humidity_pct": 34.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 77.33,
+            "vibration_mm_s": 2.962,
+            "power_consumption_kw": 6.88,
+            "rpm": 1448,
+            "humidity_pct": 40.9
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 35.59,
+            "vibration_mm_s": 2.018,
+            "power_consumption_kw": 6.56,
+            "rpm": 1264,
+            "humidity_pct": 46.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-104",
+      "device_type": "AGV_TRANSPORTER",
+      "zone": "ZONE-1",
+      "firmware_version": "v1.3.20",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 75.57,
+            "vibration_mm_s": 1.472,
+            "power_consumption_kw": 17.37,
+            "rpm": 2501,
+            "humidity_pct": 59.2
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 77.64,
+            "vibration_mm_s": 1.246,
+            "power_consumption_kw": 13.9,
+            "rpm": 2371,
+            "humidity_pct": 36.7
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 61.07,
+            "vibration_mm_s": 3.608,
+            "power_consumption_kw": 4.57,
+            "rpm": 1085,
+            "humidity_pct": 39.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.37,
+            "vibration_mm_s": 2.05,
+            "power_consumption_kw": 22.52,
+            "rpm": 2879,
+            "humidity_pct": 39.4
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 35.11,
+            "vibration_mm_s": 3.512,
+            "power_consumption_kw": 20.34,
+            "rpm": 3175,
+            "humidity_pct": 65.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 56.3,
+            "vibration_mm_s": 0.798,
+            "power_consumption_kw": 13.62,
+            "rpm": 2213,
+            "humidity_pct": 41.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 68.18,
+            "vibration_mm_s": 1.873,
+            "power_consumption_kw": 22.49,
+            "rpm": 1572,
+            "humidity_pct": 64.3
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 45.39,
+            "vibration_mm_s": 1.9,
+            "power_consumption_kw": 20.76,
+            "rpm": 2482,
+            "humidity_pct": 31.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 67.39,
+            "vibration_mm_s": 3.415,
+            "power_consumption_kw": 19.76,
+            "rpm": 2381,
+            "humidity_pct": 64.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.47,
+            "vibration_mm_s": 3.164,
+            "power_consumption_kw": 4.92,
+            "rpm": 951,
+            "humidity_pct": 34.4
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 76.99,
+            "vibration_mm_s": 1.66,
+            "power_consumption_kw": 3.76,
+            "rpm": 2603,
+            "humidity_pct": 33.5
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 74.6,
+            "vibration_mm_s": 0.172,
+            "power_consumption_kw": 4.74,
+            "rpm": 3481,
+            "humidity_pct": 63.9
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 38.26,
+            "vibration_mm_s": 3.773,
+            "power_consumption_kw": 7.46,
+            "rpm": 3352,
+            "humidity_pct": 54.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 63.27,
+            "vibration_mm_s": 4.103,
+            "power_consumption_kw": 20.68,
+            "rpm": 2985,
+            "humidity_pct": 43.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 48.77,
+            "vibration_mm_s": 3.478,
+            "power_consumption_kw": 18.59,
+            "rpm": 3016,
+            "humidity_pct": 31.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-105",
+      "device_type": "CNC_MILLING",
+      "zone": "ZONE-2",
+      "firmware_version": "v3.0.9",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 64.77,
+            "vibration_mm_s": 1.451,
+            "power_consumption_kw": 6.62,
+            "rpm": 1170,
+            "humidity_pct": 45.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 39.28,
+            "vibration_mm_s": 3.079,
+            "power_consumption_kw": 21.13,
+            "rpm": 2617,
+            "humidity_pct": 35.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 48.03,
+            "vibration_mm_s": 0.236,
+            "power_consumption_kw": 8.8,
+            "rpm": 1029,
+            "humidity_pct": 40.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.31,
+            "vibration_mm_s": 0.784,
+            "power_consumption_kw": 13.45,
+            "rpm": 3118,
+            "humidity_pct": 53.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 42.83,
+            "vibration_mm_s": 0.923,
+            "power_consumption_kw": 15.21,
+            "rpm": 2366,
+            "humidity_pct": 51.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 45.48,
+            "vibration_mm_s": 4.39,
+            "power_consumption_kw": 4.72,
+            "rpm": 2688,
+            "humidity_pct": 52.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.99,
+            "vibration_mm_s": 3.234,
+            "power_consumption_kw": 21.73,
+            "rpm": 2705,
+            "humidity_pct": 61.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 64.48,
+            "vibration_mm_s": 0.842,
+            "power_consumption_kw": 11.44,
+            "rpm": 2215,
+            "humidity_pct": 64.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 48.01,
+            "vibration_mm_s": 4.622,
+            "power_consumption_kw": 17.03,
+            "rpm": 2671,
+            "humidity_pct": 59.6
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 43.67,
+            "vibration_mm_s": 1.908,
+            "power_consumption_kw": 12.37,
+            "rpm": 1771,
+            "humidity_pct": 43.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.61,
+            "vibration_mm_s": 1.491,
+            "power_consumption_kw": 17.23,
+            "rpm": 889,
+            "humidity_pct": 64.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 63.63,
+            "vibration_mm_s": 1.39,
+            "power_consumption_kw": 14.23,
+            "rpm": 1000,
+            "humidity_pct": 61.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 67.41,
+            "vibration_mm_s": 4.014,
+            "power_consumption_kw": 21.82,
+            "rpm": 1742,
+            "humidity_pct": 51.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.33,
+            "vibration_mm_s": 3.092,
+            "power_consumption_kw": 15.47,
+            "rpm": 3576,
+            "humidity_pct": 56.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 68.38,
+            "vibration_mm_s": 3.3,
+            "power_consumption_kw": 4.58,
+            "rpm": 1197,
+            "humidity_pct": 61.6
+          },
+          "status": "WARNING",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-106",
+      "device_type": "ROBOTIC_ARM",
+      "zone": "ZONE-3",
+      "firmware_version": "v2.3.14",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.3,
+            "vibration_mm_s": 0.257,
+            "power_consumption_kw": 9.71,
+            "rpm": 1338,
+            "humidity_pct": 33.2
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 47.84,
+            "vibration_mm_s": 3.613,
+            "power_consumption_kw": 5.45,
+            "rpm": 1341,
+            "humidity_pct": 57.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 73.13,
+            "vibration_mm_s": 1.82,
+            "power_consumption_kw": 12.79,
+            "rpm": 1916,
+            "humidity_pct": 59.1
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 46.18,
+            "vibration_mm_s": 3.976,
+            "power_consumption_kw": 12.34,
+            "rpm": 2008,
+            "humidity_pct": 56.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 49.73,
+            "vibration_mm_s": 0.641,
+            "power_consumption_kw": 23.17,
+            "rpm": 1376,
+            "humidity_pct": 56.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 44.81,
+            "vibration_mm_s": 3.279,
+            "power_consumption_kw": 16.67,
+            "rpm": 2427,
+            "humidity_pct": 63.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 70.0,
+            "vibration_mm_s": 1.819,
+            "power_consumption_kw": 19.29,
+            "rpm": 857,
+            "humidity_pct": 39.3
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 40.38,
+            "vibration_mm_s": 1.832,
+            "power_consumption_kw": 18.35,
+            "rpm": 1873,
+            "humidity_pct": 50.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 70.78,
+            "vibration_mm_s": 4.519,
+            "power_consumption_kw": 3.94,
+            "rpm": 1757,
+            "humidity_pct": 46.5
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 61.95,
+            "vibration_mm_s": 4.533,
+            "power_consumption_kw": 8.88,
+            "rpm": 3298,
+            "humidity_pct": 37.7
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 37.75,
+            "vibration_mm_s": 3.972,
+            "power_consumption_kw": 21.96,
+            "rpm": 2037,
+            "humidity_pct": 52.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 40.08,
+            "vibration_mm_s": 0.313,
+            "power_consumption_kw": 2.34,
+            "rpm": 2817,
+            "humidity_pct": 34.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 45.21,
+            "vibration_mm_s": 2.626,
+            "power_consumption_kw": 10.24,
+            "rpm": 2319,
+            "humidity_pct": 53.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 67.33,
+            "vibration_mm_s": 4.546,
+            "power_consumption_kw": 10.93,
+            "rpm": 1432,
+            "humidity_pct": 61.0
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 63.49,
+            "vibration_mm_s": 4.018,
+            "power_consumption_kw": 15.35,
+            "rpm": 1945,
+            "humidity_pct": 31.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-107",
+      "device_type": "CONVEYOR_BELT",
+      "zone": "ZONE-4",
+      "firmware_version": "v3.8.10",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.34,
+            "vibration_mm_s": 1.21,
+            "power_consumption_kw": 9.66,
+            "rpm": 2304,
+            "humidity_pct": 49.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 77.54,
+            "vibration_mm_s": 1.786,
+            "power_consumption_kw": 10.46,
+            "rpm": 1577,
+            "humidity_pct": 63.9
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 76.28,
+            "vibration_mm_s": 3.974,
+            "power_consumption_kw": 3.56,
+            "rpm": 1668,
+            "humidity_pct": 52.5
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.98,
+            "vibration_mm_s": 0.2,
+            "power_consumption_kw": 19.2,
+            "rpm": 1797,
+            "humidity_pct": 64.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.23,
+            "vibration_mm_s": 1.064,
+            "power_consumption_kw": 20.17,
+            "rpm": 3070,
+            "humidity_pct": 37.3
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 44.39,
+            "vibration_mm_s": 4.188,
+            "power_consumption_kw": 8.89,
+            "rpm": 1404,
+            "humidity_pct": 57.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.93,
+            "vibration_mm_s": 1.403,
+            "power_consumption_kw": 23.64,
+            "rpm": 1332,
+            "humidity_pct": 48.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.74,
+            "vibration_mm_s": 0.617,
+            "power_consumption_kw": 21.0,
+            "rpm": 1339,
+            "humidity_pct": 30.5
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.36,
+            "vibration_mm_s": 1.218,
+            "power_consumption_kw": 8.78,
+            "rpm": 1513,
+            "humidity_pct": 39.3
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 40.51,
+            "vibration_mm_s": 2.079,
+            "power_consumption_kw": 4.06,
+            "rpm": 1060,
+            "humidity_pct": 46.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 68.84,
+            "vibration_mm_s": 2.512,
+            "power_consumption_kw": 3.95,
+            "rpm": 2863,
+            "humidity_pct": 37.8
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 61.76,
+            "vibration_mm_s": 3.518,
+            "power_consumption_kw": 21.95,
+            "rpm": 3498,
+            "humidity_pct": 48.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.92,
+            "vibration_mm_s": 4.631,
+            "power_consumption_kw": 2.87,
+            "rpm": 2761,
+            "humidity_pct": 59.7
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 53.54,
+            "vibration_mm_s": 0.607,
+            "power_consumption_kw": 17.53,
+            "rpm": 2616,
+            "humidity_pct": 32.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 38.51,
+            "vibration_mm_s": 2.959,
+            "power_consumption_kw": 2.98,
+            "rpm": 1926,
+            "humidity_pct": 51.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-108",
+      "device_type": "HVAC_CHILLER",
+      "zone": "ZONE-1",
+      "firmware_version": "v1.1.16",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.57,
+            "vibration_mm_s": 2.908,
+            "power_consumption_kw": 8.14,
+            "rpm": 2870,
+            "humidity_pct": 51.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 39.31,
+            "vibration_mm_s": 3.398,
+            "power_consumption_kw": 20.69,
+            "rpm": 3466,
+            "humidity_pct": 60.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 58.98,
+            "vibration_mm_s": 4.168,
+            "power_consumption_kw": 11.18,
+            "rpm": 1735,
+            "humidity_pct": 44.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 70.99,
+            "vibration_mm_s": 1.974,
+            "power_consumption_kw": 17.92,
+            "rpm": 2080,
+            "humidity_pct": 44.9
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 63.93,
+            "vibration_mm_s": 1.859,
+            "power_consumption_kw": 4.93,
+            "rpm": 2742,
+            "humidity_pct": 32.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 71.18,
+            "vibration_mm_s": 0.538,
+            "power_consumption_kw": 3.67,
+            "rpm": 2326,
+            "humidity_pct": 58.4
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 59.2,
+            "vibration_mm_s": 2.856,
+            "power_consumption_kw": 14.14,
+            "rpm": 2150,
+            "humidity_pct": 53.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 52.87,
+            "vibration_mm_s": 4.206,
+            "power_consumption_kw": 22.68,
+            "rpm": 2532,
+            "humidity_pct": 60.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 66.37,
+            "vibration_mm_s": 4.651,
+            "power_consumption_kw": 15.01,
+            "rpm": 2240,
+            "humidity_pct": 33.6
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 57.07,
+            "vibration_mm_s": 0.827,
+            "power_consumption_kw": 12.35,
+            "rpm": 1243,
+            "humidity_pct": 42.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 59.2,
+            "vibration_mm_s": 0.64,
+            "power_consumption_kw": 7.77,
+            "rpm": 1726,
+            "humidity_pct": 58.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 71.76,
+            "vibration_mm_s": 4.68,
+            "power_consumption_kw": 19.91,
+            "rpm": 3313,
+            "humidity_pct": 53.6
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 59.22,
+            "vibration_mm_s": 2.962,
+            "power_consumption_kw": 16.3,
+            "rpm": 1895,
+            "humidity_pct": 31.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 46.89,
+            "vibration_mm_s": 3.683,
+            "power_consumption_kw": 22.23,
+            "rpm": 2237,
+            "humidity_pct": 30.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 72.84,
+            "vibration_mm_s": 2.762,
+            "power_consumption_kw": 10.52,
+            "rpm": 1381,
+            "humidity_pct": 55.9
+          },
+          "status": "WARNING",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-109",
+      "device_type": "AGV_TRANSPORTER",
+      "zone": "ZONE-2",
+      "firmware_version": "v3.3.11",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 44.36,
+            "vibration_mm_s": 2.073,
+            "power_consumption_kw": 9.17,
+            "rpm": 2315,
+            "humidity_pct": 40.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 49.11,
+            "vibration_mm_s": 4.525,
+            "power_consumption_kw": 14.92,
+            "rpm": 1015,
+            "humidity_pct": 35.4
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 67.82,
+            "vibration_mm_s": 0.334,
+            "power_consumption_kw": 3.34,
+            "rpm": 2614,
+            "humidity_pct": 53.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 56.13,
+            "vibration_mm_s": 2.178,
+            "power_consumption_kw": 7.65,
+            "rpm": 2898,
+            "humidity_pct": 34.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 53.7,
+            "vibration_mm_s": 1.431,
+            "power_consumption_kw": 16.77,
+            "rpm": 2793,
+            "humidity_pct": 48.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 48.42,
+            "vibration_mm_s": 1.136,
+            "power_consumption_kw": 23.65,
+            "rpm": 1024,
+            "humidity_pct": 30.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 48.11,
+            "vibration_mm_s": 1.093,
+            "power_consumption_kw": 4.59,
+            "rpm": 1846,
+            "humidity_pct": 40.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 40.22,
+            "vibration_mm_s": 2.438,
+            "power_consumption_kw": 11.19,
+            "rpm": 1329,
+            "humidity_pct": 43.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 65.61,
+            "vibration_mm_s": 2.451,
+            "power_consumption_kw": 20.25,
+            "rpm": 2250,
+            "humidity_pct": 32.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 72.49,
+            "vibration_mm_s": 0.299,
+            "power_consumption_kw": 1.92,
+            "rpm": 1118,
+            "humidity_pct": 60.2
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.05,
+            "vibration_mm_s": 2.795,
+            "power_consumption_kw": 17.46,
+            "rpm": 2510,
+            "humidity_pct": 40.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 52.62,
+            "vibration_mm_s": 4.641,
+            "power_consumption_kw": 5.37,
+            "rpm": 3331,
+            "humidity_pct": 46.1
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 65.0,
+            "vibration_mm_s": 1.801,
+            "power_consumption_kw": 11.33,
+            "rpm": 1233,
+            "humidity_pct": 38.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.62,
+            "vibration_mm_s": 2.563,
+            "power_consumption_kw": 10.4,
+            "rpm": 2070,
+            "humidity_pct": 56.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 44.64,
+            "vibration_mm_s": 3.762,
+            "power_consumption_kw": 3.22,
+            "rpm": 3393,
+            "humidity_pct": 34.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-110",
+      "device_type": "CNC_MILLING",
+      "zone": "ZONE-3",
+      "firmware_version": "v3.9.4",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.27,
+            "vibration_mm_s": 4.604,
+            "power_consumption_kw": 16.02,
+            "rpm": 1404,
+            "humidity_pct": 38.3
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 41.37,
+            "vibration_mm_s": 1.027,
+            "power_consumption_kw": 15.05,
+            "rpm": 3484,
+            "humidity_pct": 32.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 76.38,
+            "vibration_mm_s": 3.051,
+            "power_consumption_kw": 11.94,
+            "rpm": 3109,
+            "humidity_pct": 56.6
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.53,
+            "vibration_mm_s": 4.444,
+            "power_consumption_kw": 14.2,
+            "rpm": 3402,
+            "humidity_pct": 64.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 49.06,
+            "vibration_mm_s": 4.664,
+            "power_consumption_kw": 8.61,
+            "rpm": 2601,
+            "humidity_pct": 32.4
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.24,
+            "vibration_mm_s": 1.523,
+            "power_consumption_kw": 7.68,
+            "rpm": 1030,
+            "humidity_pct": 42.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 38.23,
+            "vibration_mm_s": 2.27,
+            "power_consumption_kw": 2.35,
+            "rpm": 2310,
+            "humidity_pct": 59.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 38.34,
+            "vibration_mm_s": 4.162,
+            "power_consumption_kw": 20.74,
+            "rpm": 3319,
+            "humidity_pct": 50.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.72,
+            "vibration_mm_s": 2.828,
+            "power_consumption_kw": 22.97,
+            "rpm": 968,
+            "humidity_pct": 45.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 70.23,
+            "vibration_mm_s": 3.164,
+            "power_consumption_kw": 8.73,
+            "rpm": 2748,
+            "humidity_pct": 47.5
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 76.66,
+            "vibration_mm_s": 2.217,
+            "power_consumption_kw": 19.75,
+            "rpm": 2206,
+            "humidity_pct": 64.4
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 38.67,
+            "vibration_mm_s": 3.137,
+            "power_consumption_kw": 2.38,
+            "rpm": 2593,
+            "humidity_pct": 64.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 57.8,
+            "vibration_mm_s": 2.966,
+            "power_consumption_kw": 9.69,
+            "rpm": 1958,
+            "humidity_pct": 43.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 68.69,
+            "vibration_mm_s": 3.291,
+            "power_consumption_kw": 2.68,
+            "rpm": 3384,
+            "humidity_pct": 52.7
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 37.87,
+            "vibration_mm_s": 0.544,
+            "power_consumption_kw": 16.76,
+            "rpm": 1963,
+            "humidity_pct": 38.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-111",
+      "device_type": "ROBOTIC_ARM",
+      "zone": "ZONE-4",
+      "firmware_version": "v1.8.3",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 49.5,
+            "vibration_mm_s": 2.839,
+            "power_consumption_kw": 4.68,
+            "rpm": 2232,
+            "humidity_pct": 40.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 63.54,
+            "vibration_mm_s": 3.212,
+            "power_consumption_kw": 4.4,
+            "rpm": 1147,
+            "humidity_pct": 40.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.39,
+            "vibration_mm_s": 3.821,
+            "power_consumption_kw": 19.8,
+            "rpm": 3544,
+            "humidity_pct": 54.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 76.2,
+            "vibration_mm_s": 4.787,
+            "power_consumption_kw": 22.03,
+            "rpm": 1182,
+            "humidity_pct": 52.6
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 53.42,
+            "vibration_mm_s": 1.801,
+            "power_consumption_kw": 9.66,
+            "rpm": 1538,
+            "humidity_pct": 63.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 49.87,
+            "vibration_mm_s": 3.701,
+            "power_consumption_kw": 5.82,
+            "rpm": 1363,
+            "humidity_pct": 35.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 47.87,
+            "vibration_mm_s": 3.804,
+            "power_consumption_kw": 12.92,
+            "rpm": 3010,
+            "humidity_pct": 59.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 73.44,
+            "vibration_mm_s": 0.277,
+            "power_consumption_kw": 9.08,
+            "rpm": 3331,
+            "humidity_pct": 34.6
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.39,
+            "vibration_mm_s": 0.863,
+            "power_consumption_kw": 20.21,
+            "rpm": 3358,
+            "humidity_pct": 58.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 42.2,
+            "vibration_mm_s": 2.157,
+            "power_consumption_kw": 10.74,
+            "rpm": 3570,
+            "humidity_pct": 55.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 77.18,
+            "vibration_mm_s": 2.97,
+            "power_consumption_kw": 18.43,
+            "rpm": 2638,
+            "humidity_pct": 38.2
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 45.4,
+            "vibration_mm_s": 4.638,
+            "power_consumption_kw": 19.15,
+            "rpm": 1594,
+            "humidity_pct": 42.9
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 76.2,
+            "vibration_mm_s": 4.727,
+            "power_consumption_kw": 11.89,
+            "rpm": 1954,
+            "humidity_pct": 57.2
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 56.88,
+            "vibration_mm_s": 2.068,
+            "power_consumption_kw": 5.15,
+            "rpm": 1617,
+            "humidity_pct": 58.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 41.02,
+            "vibration_mm_s": 1.275,
+            "power_consumption_kw": 15.93,
+            "rpm": 2320,
+            "humidity_pct": 49.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-112",
+      "device_type": "CONVEYOR_BELT",
+      "zone": "ZONE-1",
+      "firmware_version": "v3.5.4",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 47.4,
+            "vibration_mm_s": 3.687,
+            "power_consumption_kw": 7.64,
+            "rpm": 2902,
+            "humidity_pct": 35.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.03,
+            "vibration_mm_s": 4.548,
+            "power_consumption_kw": 6.5,
+            "rpm": 2647,
+            "humidity_pct": 61.0
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 75.48,
+            "vibration_mm_s": 2.05,
+            "power_consumption_kw": 10.42,
+            "rpm": 2331,
+            "humidity_pct": 38.3
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 78.26,
+            "vibration_mm_s": 1.862,
+            "power_consumption_kw": 2.13,
+            "rpm": 1205,
+            "humidity_pct": 59.4
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 63.27,
+            "vibration_mm_s": 3.819,
+            "power_consumption_kw": 4.6,
+            "rpm": 1975,
+            "humidity_pct": 62.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 55.55,
+            "vibration_mm_s": 4.006,
+            "power_consumption_kw": 18.57,
+            "rpm": 2721,
+            "humidity_pct": 45.7
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 35.23,
+            "vibration_mm_s": 0.472,
+            "power_consumption_kw": 7.26,
+            "rpm": 1412,
+            "humidity_pct": 49.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 66.63,
+            "vibration_mm_s": 2.581,
+            "power_consumption_kw": 4.0,
+            "rpm": 1980,
+            "humidity_pct": 38.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 40.3,
+            "vibration_mm_s": 1.221,
+            "power_consumption_kw": 15.88,
+            "rpm": 3351,
+            "humidity_pct": 46.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 39.82,
+            "vibration_mm_s": 4.354,
+            "power_consumption_kw": 14.93,
+            "rpm": 867,
+            "humidity_pct": 52.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 60.01,
+            "vibration_mm_s": 3.477,
+            "power_consumption_kw": 8.05,
+            "rpm": 806,
+            "humidity_pct": 51.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 45.46,
+            "vibration_mm_s": 2.058,
+            "power_consumption_kw": 16.45,
+            "rpm": 1150,
+            "humidity_pct": 48.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.69,
+            "vibration_mm_s": 4.581,
+            "power_consumption_kw": 13.74,
+            "rpm": 2879,
+            "humidity_pct": 49.4
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.98,
+            "vibration_mm_s": 2.31,
+            "power_consumption_kw": 15.8,
+            "rpm": 2329,
+            "humidity_pct": 38.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 35.71,
+            "vibration_mm_s": 3.806,
+            "power_consumption_kw": 9.26,
+            "rpm": 3491,
+            "humidity_pct": 52.0
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-113",
+      "device_type": "HVAC_CHILLER",
+      "zone": "ZONE-2",
+      "firmware_version": "v1.3.20",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 36.93,
+            "vibration_mm_s": 2.666,
+            "power_consumption_kw": 19.8,
+            "rpm": 1517,
+            "humidity_pct": 59.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 64.78,
+            "vibration_mm_s": 4.71,
+            "power_consumption_kw": 12.27,
+            "rpm": 1546,
+            "humidity_pct": 58.4
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 37.74,
+            "vibration_mm_s": 3.748,
+            "power_consumption_kw": 11.8,
+            "rpm": 2001,
+            "humidity_pct": 37.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.41,
+            "vibration_mm_s": 4.263,
+            "power_consumption_kw": 8.6,
+            "rpm": 2070,
+            "humidity_pct": 48.0
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 78.03,
+            "vibration_mm_s": 2.652,
+            "power_consumption_kw": 7.2,
+            "rpm": 3449,
+            "humidity_pct": 36.7
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.53,
+            "vibration_mm_s": 3.77,
+            "power_consumption_kw": 20.98,
+            "rpm": 2159,
+            "humidity_pct": 39.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.77,
+            "vibration_mm_s": 2.154,
+            "power_consumption_kw": 10.5,
+            "rpm": 2601,
+            "humidity_pct": 61.3
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.82,
+            "vibration_mm_s": 4.677,
+            "power_consumption_kw": 12.66,
+            "rpm": 2837,
+            "humidity_pct": 42.9
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 69.68,
+            "vibration_mm_s": 1.354,
+            "power_consumption_kw": 3.36,
+            "rpm": 2538,
+            "humidity_pct": 32.8
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 61.21,
+            "vibration_mm_s": 3.965,
+            "power_consumption_kw": 13.77,
+            "rpm": 2115,
+            "humidity_pct": 33.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 49.26,
+            "vibration_mm_s": 1.49,
+            "power_consumption_kw": 11.53,
+            "rpm": 2545,
+            "humidity_pct": 35.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.31,
+            "vibration_mm_s": 2.202,
+            "power_consumption_kw": 17.85,
+            "rpm": 2244,
+            "humidity_pct": 51.5
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 53.92,
+            "vibration_mm_s": 3.106,
+            "power_consumption_kw": 19.31,
+            "rpm": 1034,
+            "humidity_pct": 32.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 62.73,
+            "vibration_mm_s": 1.808,
+            "power_consumption_kw": 19.52,
+            "rpm": 3582,
+            "humidity_pct": 35.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 36.35,
+            "vibration_mm_s": 4.089,
+            "power_consumption_kw": 16.76,
+            "rpm": 2594,
+            "humidity_pct": 31.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-114",
+      "device_type": "AGV_TRANSPORTER",
+      "zone": "ZONE-3",
+      "firmware_version": "v1.2.13",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.94,
+            "vibration_mm_s": 1.899,
+            "power_consumption_kw": 14.26,
+            "rpm": 3278,
+            "humidity_pct": 35.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.57,
+            "vibration_mm_s": 1.844,
+            "power_consumption_kw": 11.49,
+            "rpm": 1114,
+            "humidity_pct": 50.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 58.03,
+            "vibration_mm_s": 1.971,
+            "power_consumption_kw": 16.12,
+            "rpm": 1822,
+            "humidity_pct": 63.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 36.13,
+            "vibration_mm_s": 0.974,
+            "power_consumption_kw": 13.15,
+            "rpm": 3100,
+            "humidity_pct": 34.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 68.71,
+            "vibration_mm_s": 3.409,
+            "power_consumption_kw": 6.33,
+            "rpm": 3306,
+            "humidity_pct": 40.0
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 74.87,
+            "vibration_mm_s": 2.409,
+            "power_consumption_kw": 4.26,
+            "rpm": 1103,
+            "humidity_pct": 45.8
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 74.09,
+            "vibration_mm_s": 2.192,
+            "power_consumption_kw": 3.48,
+            "rpm": 3593,
+            "humidity_pct": 63.9
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 77.92,
+            "vibration_mm_s": 3.239,
+            "power_consumption_kw": 17.46,
+            "rpm": 3052,
+            "humidity_pct": 49.0
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 73.77,
+            "vibration_mm_s": 4.101,
+            "power_consumption_kw": 17.52,
+            "rpm": 3412,
+            "humidity_pct": 36.1
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 50.72,
+            "vibration_mm_s": 1.154,
+            "power_consumption_kw": 23.67,
+            "rpm": 1368,
+            "humidity_pct": 38.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 56.49,
+            "vibration_mm_s": 1.796,
+            "power_consumption_kw": 14.38,
+            "rpm": 2714,
+            "humidity_pct": 58.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 59.0,
+            "vibration_mm_s": 2.976,
+            "power_consumption_kw": 3.44,
+            "rpm": 2066,
+            "humidity_pct": 43.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 66.19,
+            "vibration_mm_s": 2.35,
+            "power_consumption_kw": 10.74,
+            "rpm": 2477,
+            "humidity_pct": 58.8
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 38.21,
+            "vibration_mm_s": 4.67,
+            "power_consumption_kw": 15.95,
+            "rpm": 2643,
+            "humidity_pct": 46.3
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 57.51,
+            "vibration_mm_s": 0.703,
+            "power_consumption_kw": 20.15,
+            "rpm": 3058,
+            "humidity_pct": 52.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "device_id": "DEV-115",
+      "device_type": "CNC_MILLING",
+      "zone": "ZONE-4",
+      "firmware_version": "v3.5.6",
+      "maintenance_due": "2027-02-15",
+      "telemetry_logs": [
+        {
+          "timestamp": "2026-12-04T08:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 56.87,
+            "vibration_mm_s": 4.181,
+            "power_consumption_kw": 20.21,
+            "rpm": 2922,
+            "humidity_pct": 35.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 42.16,
+            "vibration_mm_s": 1.617,
+            "power_consumption_kw": 17.46,
+            "rpm": 2217,
+            "humidity_pct": 63.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 57.57,
+            "vibration_mm_s": 1.435,
+            "power_consumption_kw": 3.27,
+            "rpm": 1604,
+            "humidity_pct": 52.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 58.96,
+            "vibration_mm_s": 0.688,
+            "power_consumption_kw": 8.31,
+            "rpm": 2985,
+            "humidity_pct": 33.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 62.88,
+            "vibration_mm_s": 2.881,
+            "power_consumption_kw": 14.56,
+            "rpm": 1501,
+            "humidity_pct": 53.1
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T08:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 66.35,
+            "vibration_mm_s": 2.944,
+            "power_consumption_kw": 20.46,
+            "rpm": 3108,
+            "humidity_pct": 31.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 72.57,
+            "vibration_mm_s": 0.482,
+            "power_consumption_kw": 22.84,
+            "rpm": 3162,
+            "humidity_pct": 39.3
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 44.17,
+            "vibration_mm_s": 2.789,
+            "power_consumption_kw": 15.41,
+            "rpm": 924,
+            "humidity_pct": 47.4
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 62.28,
+            "vibration_mm_s": 1.461,
+            "power_consumption_kw": 23.02,
+            "rpm": 2778,
+            "humidity_pct": 38.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:30:00+09:00",
+          "metrics": {
+            "temperature_celsius": 70.12,
+            "vibration_mm_s": 2.009,
+            "power_consumption_kw": 11.7,
+            "rpm": 1045,
+            "humidity_pct": 35.5
+          },
+          "status": "WARNING",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:40:00+09:00",
+          "metrics": {
+            "temperature_celsius": 53.08,
+            "vibration_mm_s": 2.283,
+            "power_consumption_kw": 9.15,
+            "rpm": 1388,
+            "humidity_pct": 40.9
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T09:50:00+09:00",
+          "metrics": {
+            "temperature_celsius": 66.25,
+            "vibration_mm_s": 3.551,
+            "power_consumption_kw": 20.87,
+            "rpm": 2433,
+            "humidity_pct": 34.6
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:00:00+09:00",
+          "metrics": {
+            "temperature_celsius": 51.12,
+            "vibration_mm_s": 2.74,
+            "power_consumption_kw": 8.68,
+            "rpm": 2710,
+            "humidity_pct": 34.3
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:10:00+09:00",
+          "metrics": {
+            "temperature_celsius": 54.56,
+            "vibration_mm_s": 0.762,
+            "power_consumption_kw": 2.64,
+            "rpm": 2373,
+            "humidity_pct": 60.2
+          },
+          "status": "NORMAL",
+          "error_code": null
+        },
+        {
+          "timestamp": "2026-12-04T10:20:00+09:00",
+          "metrics": {
+            "temperature_celsius": 53.19,
+            "vibration_mm_s": 4.625,
+            "power_consumption_kw": 21.8,
+            "rpm": 2141,
+            "humidity_pct": 62.7
+          },
+          "status": "CRITICAL",
+          "error_code": "ERR_OVERHEAT"
+        }
+      ]
+    }
+  ]
+}
