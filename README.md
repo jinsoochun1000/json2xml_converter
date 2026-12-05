@@ -27,16 +27,47 @@ JSON ↔ XML 양방향 변환 데스크톱 앱입니다. **.NET MAUI Blazor Hybr
 # 앱: 반드시 앱 프로젝트 폴더에서 TFM을 지정해 빌드합니다
 cd v1_opus55/tiki_json2xml_converter
 dotnet build -f net10.0-windows10.0.19041.0
-dotnet run   -f net10.0-windows10.0.19041.0
 
 # 단위 테스트: v1_opus55 폴더에서
 cd v1_opus55
 dotnet test tiki_json2xml_converter.Tests
 ```
 
-- **Visual Studio**에서는 `tiki_json2xml_converter.slnx`를 엽니다. 시작 프로젝트는 `tiki_json2xml_converter`, 실행 대상은 `Windows Machine`으로 지정합니다.
+- **실행과 디버그는 Visual Studio에서 합니다.** `tiki_json2xml_converter.slnx`를 열고, 시작 프로젝트는 `tiki_json2xml_converter`, 실행 대상은 `Windows Machine`으로 지정합니다.
+  - Windows 앱은 **MSIX 패키지 앱**(`WindowsPackageType=MSIX`)이라서 `dotnet run`이나 `bin\...\*.exe` 직접 실행으로는 띄울 수 없습니다.
+  - F5를 누르면 VS가 패키지를 등록한 뒤 실행합니다. 이때 Windows **개발자 모드**가 켜져 있어야 합니다(설정 > 시스템 > 개발자용).
 - **주의:** 루트에서 `dotnet build -f net10.0-windows10.0.19041.0`처럼 솔루션 전체에 TFM을 지정하면 실패합니다. 테스트 프로젝트(`net10.0`)에는 그 TFM이 없기 때문입니다.
 - **디버그 빌드**에서는 BlazorWebView 개발자 도구가 켜집니다. 앱 창에서 `F12`(또는 `Ctrl+Shift+I`)로 DevTools를 열 수 있습니다.
+
+### 1.3 게시 (Windows MSIX)
+
+이 앱은 **Microsoft Store 앱과 연결**되어 있습니다(`Package.StoreAssociation.xml`).
+- 매니페스트의 패키지 ID(`FA4C9868.TIKIJSON2XMLConverter`), 게시자(`CN=C105232A-…`), 게시자 표시 이름은 Store 계정에서 받은 값입니다.
+- 이 값들은 직접 고치지 말고, VS의 **게시 > 스토어와 앱 연결**로 다시 연결해 바꿉니다.
+- `Package.StoreAssociation.xml`은 `.gitignore` 대상이라 저장소에 올라가지 않습니다. 다른 PC에서 게시하려면 그 PC에서 Store와 다시 연결해야 합니다.
+
+**게시 방법**
+- **Visual Studio:** 솔루션 탐색기에서 프로젝트를 우클릭하고 **게시**를 선택합니다. 배포 방법은 **Microsoft Store**를 고릅니다.
+  - Store에 올릴 업로드 파일(`.msixupload`)과 테스트용 `.msix`가 함께 만들어집니다.
+  - 버전은 마법사에서 지정하며 `Package.appxmanifest`의 `Version`에 기록됩니다. 예: `1.1.2.0`
+- **CLI:** 확인용 빌드만 가능합니다. Store 업로드 파일(`.msixupload`)은 만들어지지 않습니다. 아래 두 가지에 주의하세요.
+  - `-r win-x64`는 쓰지 마세요. 여러 플랫폼을 함께 대상으로 하는 프로젝트라 복원 단계에서 NU1102 오류가 납니다.
+  - dotnet SDK에는 기호 변환 도구(`mspdbcmf.exe`)가 없어서 `-p:AppxSymbolPackageEnabled=false`가 필요합니다.
+
+  ```powershell
+  cd v1_opus55/tiki_json2xml_converter
+  dotnet publish -f net10.0-windows10.0.19041.0 -c Release -p:RuntimeIdentifierOverride=win-x64 -p:AppxSymbolPackageEnabled=false
+  ```
+
+**결과물과 서명**
+- **결과물:** `AppPackages\tiki_json2xml_converter_{버전}_Test\` 폴더에 생깁니다.
+  - 앱 패키지: `tiki_json2xml_converter_{버전}_x64.msix`
+  - 의존 패키지: `Dependencies\x64\Microsoft.WindowsAppRuntime.*.msix`
+- **서명:**
+  - Store 업로드 패키지는 서명하지 않습니다(`AppxPackageSigningEnabled=False`). Store가 서명합니다.
+  - 테스트용 `.msix`는 VS가 만든 임시 Store 인증서로 서명합니다(`GenerateTemporaryStoreCertificate`). 인증서 주체가 매니페스트의 게시자와 같아야 하므로, **csproj에 다른 인증서 지문(`PackageCertificateThumbprint`)을 넣지 마세요.** 넣으면 SignTool 오류가 납니다.
+- **테스트용 `.msix`를 직접 설치하려면:** 같은 폴더의 `.cer`를 "로컬 컴퓨터 > 신뢰할 수 있는 사람"에 먼저 설치해야 합니다(관리자 권한 필요).
+- **비패키지(폴더 복사형)로 되돌리려면:** csproj의 `WindowsPackageType`을 `None`으로, `Properties/launchSettings.json`의 `commandName`을 `Project`로 바꿉니다. 비패키지 앱은 VS 게시 메뉴를 쓸 수 없고 CLI(`-p:WindowsPackageType=None`)로만 게시합니다.
 
 ---
 
@@ -203,7 +234,7 @@ Services ── ConverterService (순수 .NET) ── Newtonsoft / System.Xml
 ### 6.1 SQLite
 
 - 경로: `FileSystem.AppDataDirectory/converter.db`
-  - Windows 비패키지 앱 기준: `%LOCALAPPDATA%\User Name\com.companyname.tiki_json2xml_converter\Data\converter.db`
+  - Windows(MSIX 패키지 앱): `%LOCALAPPDATA%\Packages\FA4C9868.TIKIJSON2XMLConverter_{게시자 해시}\LocalState\converter.db`. 앱을 제거하면 이 폴더도 함께 지워집니다.
   - 앱 시작 시 `EnsureCreated()`로 생성합니다.
 - 테이블 `ConvertHistory`:
 
@@ -313,7 +344,7 @@ DB 스키마는 바꿀 필요가 없습니다. 옵션은 `OptionsJson`에 JSON�
 - **대용량:** 매 입력마다 textarea 전체 텍스트가 .NET으로 넘어가므로, 수 MB 이상에서는 편집 반응이 느려집니다.
 - **자동 감지:** 첫 글자만 봅니다. `123`, `"abc"` 같은 스칼라 JSON은 판별하지 않습니다.
 - **네임스페이스 접두사:** 선언되지 않은 접두사(`a:b`) 키는 Newtonsoft 오류가 그대로 표시됩니다.
-- **템플릿 기본값:** `ApplicationId`(`com.companyname.tiki_json2xml_converter`)와 `Package.appxmanifest`의 Publisher(`CN=User Name`)는 템플릿 값입니다. 배포 전에 바꿔야 합니다.
+- **배포 식별값:** `ApplicationId`(Android 등)는 `kr.co.tkinfo.tiki_json2xml_converter`입니다. Windows MSIX의 패키지 ID와 게시자는 Microsoft Store 연결 값(`FA4C9868.TIKIJSON2XMLConverter`, `CN=C105232A-9890-4B76-A942-B3D6909D1FA0`)입니다. 이 값이 바뀌면 앱 데이터 폴더도 바뀌어 기존 DB와 설정이 보이지 않습니다.
 
 ---
 
